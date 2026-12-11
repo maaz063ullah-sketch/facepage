@@ -1,0 +1,5205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+
+<title>Facepage</title>
+
+<style>
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+:root {
+  --blue:#1877f2;
+  --bg:#f0f2f5;
+  --white:#ffffff;
+  --text:#18191a;
+  --muted:#65676b;
+  --line:#e4e6eb;
+}
+
+body {
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  padding-bottom:65px;
+}
+
+/* HEADER */
+
+.header {
+  height:58px;
+  background:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 13px;
+  position:sticky;
+  top:0;
+  z-index:20;
+  border-bottom:1px solid var(--line);
+}
+
+.logo {
+  font-size:27px;
+  font-weight:800;
+  color:var(--blue);
+  letter-spacing:-1px;
+}
+
+.header-actions {
+  display:flex;
+  gap:10px;
+}
+
+.header-btn {
+  width:38px;
+  height:38px;
+  border:0;
+  border-radius:50%;
+  background:#f0f2f5;
+  font-size:21px;
+  cursor:pointer;
+}
+
+/* SEARCH */
+
+.search-box {
+  display:none;
+  padding:10px;
+  background:white;
+}
+
+.search-box.show {
+  display:block;
+}
+
+/* NAVIGATION */
+
+.top-navigation {
+  background:white;
+  display:flex;
+  justify-content:space-around;
+  border-bottom:1px solid var(--line);
+  height:48px;
+}
+
+.top-navigation button {
+  flex:1;
+  background:none;
+  border:0;
+  font-size:22px;
+  color:#65676b;
+  border-bottom:3px solid transparent;
+}
+
+.top-navigation button.active {
+  color:var(--blue);
+  border-bottom-color:var(--blue);
+}
+
+/* MAIN */
+
+.container {
+  max-width:650px;
+  margin:auto;
+}
+
+.page {
+  display:none;
+}
+
+.page.active {
+  display:block;
+}
+
+/* STORIES */
+
+.stories {
+  display:flex;
+  gap:9px;
+  padding:12px;
+  background:white;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+
+.stories::-webkit-scrollbar {
+  display:none;
+}
+
+.story {
+  min-width:108px;
+  width:108px;
+  height:175px;
+  border-radius:12px;
+  overflow:hidden;
+  position:relative;
+  background:#dfe3e9;
+  cursor:pointer;
+}
+
+.story img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.story::after {
+  content:"";
+  position:absolute;
+  inset:40% 0 0;
+  background:linear-gradient(transparent,#0009);
+}
+
+.story-name {
+  position:absolute;
+  bottom:10px;
+  left:8px;
+  color:white;
+  z-index:2;
+  font-size:12px;
+  font-weight:bold;
+}
+
+.story.create {
+  background:#e4e6eb;
+  display:flex;
+  flex-direction:column;
+}
+
+.story.create img {
+  height:68%;
+  object-fit:cover;
+}
+
+.create-plus {
+  position:absolute;
+  top:60%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:37px;
+  height:37px;
+  border-radius:50%;
+  background:var(--blue);
+  color:white;
+  border:3px solid white;
+  font-size:25px;
+  display:grid;
+  place-items:center;
+  z-index:3;
+}
+
+.create-label {
+  color:#18191a;
+  text-align:center;
+  font-weight:bold;
+  margin-top:auto;
+  padding:12px 2px;
+  font-size:13px;
+}
+
+/* COMPOSER */
+
+.composer {
+  background:white;
+  padding:13px;
+  margin-top:9px;
+}
+
+.composer-top {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.avatar {
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  object-fit:cover;
+  background:#ddd;
+  flex-shrink:0;
+}
+
+.composer-input {
+  border:1px solid #dddfe2;
+  border-radius:25px;
+  flex:1;
+  padding:12px 15px;
+  font-size:15px;
+  background:white;
+  cursor:pointer;
+}
+
+.composer-actions {
+  display:flex;
+  justify-content:space-around;
+  border-top:1px solid var(--line);
+  margin-top:13px;
+  padding-top:11px;
+}
+
+.composer-actions button {
+  background:none;
+  border:0;
+  font-size:13px;
+  color:#65676b;
+  font-weight:bold;
+}
+
+/* POST */
+
+.post {
+  background:white;
+  margin-top:9px;
+}
+
+.post-header {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:13px;
+}
+
+.post-user {
+  flex:1;
+  min-width:0;
+}
+
+.post-user h3 {
+  font-size:14px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.post-time {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+.post-menu {
+  border:0;
+  background:none;
+  font-size:22px;
+  color:#65676b;
+}
+
+.post-text {
+  padding:0 13px 13px;
+  font-size:15px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+
+.post-image {
+  width:100%;
+  max-height:520px;
+  object-fit:cover;
+  display:block;
+}
+
+.post-stats {
+  padding:10px 13px;
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.reaction-icons {
+  color:var(--blue);
+  font-size:15px;
+}
+
+.post-actions {
+  border-top:1px solid var(--line);
+  margin:0 12px;
+  display:flex;
+}
+
+.post-actions button {
+  flex:1;
+  padding:12px 2px;
+  background:none;
+  border:0;
+  color:#65676b;
+  font-weight:bold;
+  font-size:13px;
+}
+
+.post-actions button.liked {
+  color:var(--blue);
+}
+
+/* COMMENTS */
+
+.comments {
+  border-top:1px solid var(--line);
+  padding:10px 13px;
+}
+
+.comment-item {
+  background:#f0f2f5;
+  border-radius:15px;
+  padding:9px 12px;
+  margin-bottom:8px;
+  font-size:13px;
+}
+
+.comment-item strong {
+  display:block;
+  margin-bottom:4px;
+}
+
+.comment-input {
+  display:flex;
+  gap:7px;
+}
+
+.comment-input input {
+  min-width:0;
+  flex:1;
+  background:#f0f2f5;
+  border:0;
+  border-radius:20px;
+  padding:11px;
+}
+
+.comment-input button {
+  border:0;
+  background:var(--blue);
+  color:white;
+  border-radius:20px;
+  padding:0 13px;
+}
+
+/* SECTIONS */
+
+.section-card {
+  background:white;
+  padding:16px;
+  margin-top:10px;
+}
+
+.section-title {
+  font-size:19px;
+  margin-bottom:14px;
+}
+
+.person {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.person-info {
+  flex:1;
+  min-width:0;
+}
+
+.person-info strong {
+  font-size:14px;
+}
+
+.person-info small {
+  display:block;
+  margin-top:4px;
+  color:var(--muted);
+}
+
+.primary-btn {
+  border:0;
+  background:var(--blue);
+  color:white;
+  font-weight:bold;
+  border-radius:7px;
+  padding:9px 13px;
+}
+
+.grey-btn {
+  border:0;
+  background:#e4e6eb;
+  color:#18191a;
+  font-weight:bold;
+  border-radius:7px;
+  padding:9px 13px;
+}
+
+/* PROFILE */
+
+.cover {
+  height:145px;
+  background:linear-gradient(120deg,#1877f2,#80b7ff);
+}
+
+.profile-info {
+  text-align:center;
+  background:white;
+  padding:0 15px 20px;
+}
+
+.profile-avatar {
+  width:95px;
+  height:95px;
+  border-radius:50%;
+  border:4px solid white;
+  margin-top:-48px;
+  object-fit:cover;
+}
+
+.profile-info h2 {
+  font-size:21px;
+  margin:8px;
+}
+
+.profile-info p {
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* CREATE POST PAGE */
+
+.form-input {
+  width:100%;
+  border:1px solid var(--line);
+  padding:13px;
+  border-radius:10px;
+  font-size:15px;
+  margin:10px 0;
+}
+
+textarea.form-input {
+  height:130px;
+  resize:vertical;
+}
+
+/* MENU */
+
+.menu-item {
+  padding:16px 5px;
+  border-bottom:1px solid var(--line);
+  font-size:15px;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-navigation {
+  height:60px;
+  background:white;
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  z-index:30;
+  display:flex;
+  justify-content:space-around;
+  border-top:1px solid var(--line);
+}
+
+.bottom-navigation button {
+  flex:1;
+  border:0;
+  background:white;
+  color:#65676b;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  font-size:20px;
+  position:relative;
+}
+
+.bottom-navigation button.active {
+  color:var(--blue);
+}
+
+.bottom-navigation small {
+  font-size:10px;
+}
+
+.empty {
+  padding:35px 10px;
+  text-align:center;
+  color:#65676b;
+}
+
+/* DESKTOP ADAPTATION */
+
+@media(min-width:800px) {
+  .container {
+    max-width:650px;
+  }
+
+  .header {
+    padding:0 30px;
+  }
+
+  .bottom-navigation {
+    max-width:650px;
+    left:50%;
+    transform:translateX(-50%);
+    border-radius:12px 12px 0 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+  <div class="logo">Facepage</div>
+
+  <div class="header-actions">
+    <button class="header-btn" onclick="openCreate()">＋</button>
+    <button class="header-btn" onclick="toggleSearch()">⌕</button>
+    <button class="header-btn" onclick="showPage('messages')">●</button>
+  </div>
+</header>
+
+<div class="search-box" id="searchBox">
+  <input class="form-input" id="searchInput"
+    placeholder="Search Facepage..."
+    oninput="searchPosts()">
+</div>
+
+<!-- TOP NAV -->
+
+<nav class="top-navigation">
+  <button class="active" onclick="showPage('home')">⌂</button>
+  <button onclick="showPage('friends')">♧</button>
+  <button onclick="showPage('watch')">▷</button>
+  <button onclick="showPage('marketplace')">▣</button>
+  <button onclick="showPage('notifications')">♢</button>
+  <button onclick="showPage('menu')">☰</button>
+</nav>
+
+<main class="container">
+
+<!-- HOME -->
+
+<section class="page active" id="home">
+
+  <div class="stories" id="stories">
+
+    <div class="story create" onclick="alert('Story creation coming soon!')">
+      <img src="https://randomuser.me/api/portraits/men/32.jpg">
+      <div class="create-plus">+</div>
+      <div class="create-label">Create Story</div>
+    </div>
+
+  </div>
+
+  <!-- COMPOSER -->
+
+  <div class="composer">
+    <div class="composer-top">
+      <img class="avatar" src="https://randomuser.me/api/portraits/men/32.jpg">
+      <input class="composer-input"
+        placeholder="What's on your mind?"
+        onclick="openCreate()">
+    </div>
+
+    <div class="composer-actions">
+      <button onclick="openCreate()">🔴 Live video</button>
+      <button onclick="openCreate()">🟢 Photo/video</button>
+      <button onclick="openCreate()">😊 Feeling</button>
+    </div>
+  </div>
+
+  <!-- FEED -->
+
+  <div id="feed"></div>
+
+</section>
+
+<!-- FRIENDS -->
+
+<section class="page" id="friends">
+
+  <div class="section-card">
+    <h2 class="section-title">Friend Requests</h2>
+    <div id="requests"></div>
+  </div>
+
+  <div class="section-card">
+    <h2 class="section-title">People You May Know</h2>
+    <input class="form-input"
+      placeholder="Search people..."
+      id="peopleSearch"
+      oninput="renderSuggestions()">
+    <div id="suggestions"></div>
+  </div>
+
+  <div class="section-card">
+    <h2 class="section-title">Your Friends</h2>
+    <div id="friendList"></div>
+  </div>
+
+</section>
+
+<!-- WATCH -->
+
+<section class="page" id="watch">
+  <div class="section-card">
+    <h2 class="section-title">Facepage Watch</h2>
+    <div class="empty">
+      <div style="font-size:45px">▷</div>
+      Videos and Reels will appear here.
+    </div>
+  </div>
+</section>
+
+<!-- MARKETPLACE -->
+
+<section class="page" id="marketplace">
+  <div class="section-card">
+    <h2 class="section-title">Marketplace</h2>
+    <div class="empty">
+      <div style="font-size:45px">▣</div>
+      Discover products and local listings.
+    </div>
+  </div>
+</section>
+
+<!-- NOTIFICATIONS -->
+
+<section class="page" id="notifications">
+  <div class="section-card">
+    <h2 class="section-title">Notifications</h2>
+    <div id="notificationList"></div>
+  </div>
+</section>
+
+<!-- MENU -->
+
+<section class="page" id="menu">
+  <div class="section-card">
+    <h2 class="section-title">Menu</h2>
+
+    <div class="person">
+      <img class="avatar" src="https://randomuser.me/api/portraits/men/32.jpg">
+      <div class="person-info">
+        <strong>Maaz Khan</strong>
+        <small>View your profile</small>
+      </div>
+      <button class="primary-btn" onclick="showPage('profile')">View</button>
+    </div>
+
+    <div class="menu-item" onclick="showPage('friends')">♧ Friends</div>
+    <div class="menu-item" onclick="showPage('watch')">▷ Watch</div>
+    <div class="menu-item" onclick="showPage('marketplace')">▣ Marketplace</div>
+    <div class="menu-item">▦ Groups</div>
+    <div class="menu-item">◷ Memories</div>
+    <div class="menu-item">▰ Saved</div>
+    <div class="menu-item">⚙ Settings & Privacy</div>
+  </div>
+</section>
+
+<!-- PROFILE -->
+
+<section class="page" id="profile">
+  <div class="cover"></div>
+  <div class="profile-info">
+    <img class="profile-avatar"
+      src="https://randomuser.me/api/portraits/men/32.jpg">
+    <h2>Maaz Khan</h2>
+    <p>Welcome to my Facepage profile.</p>
+    <br>
+    <button class="primary-btn">Edit Profile</button>
+  </div>
+
+  <div class="section-card">
+    <h2 class="section-title">My Posts</h2>
+    <div id="myPosts"></div>
+  </div>
+</section>
+
+<!-- CREATE POST -->
+
+<section class="page" id="create">
+  <div class="section-card">
+    <h2 class="section-title">Create Post</h2>
+
+    <div class="person">
+      <img class="avatar" src="https://randomuser.me/api/portraits/men/32.jpg">
+      <strong>Maaz Khan</strong>
+    </div>
+
+    <textarea class="form-input" id="postText"
+      placeholder="What's on your mind?"></textarea>
+
+    <button class="primary-btn"
+      style="width:100%;padding:13px"
+      onclick="createPost()">Post</button>
+  </div>
+</section>
+
+<!-- MESSAGES -->
+
+<section class="page" id="messages">
+  <div class="section-card">
+    <h2 class="section-title">Messages</h2>
+    <div class="empty">Messenger will be developed in a later phase.</div>
+  </div>
+</section>
+
+</main>
+
+<!-- BOTTOM NAV -->
+
+<nav class="bottom-navigation">
+
+  <button class="active" data-page="home" onclick="showPage('home')">
+    <span>⌂</span><small>Home</small>
+  </button>
+
+  <button data-page="friends" onclick="showPage('friends')">
+    <span>♧</span><small>Friends</small>
+  </button>
+
+  <button data-page="watch" onclick="showPage('watch')">
+    <span>▷</span><small>Watch</small>
+  </button>
+
+  <button data-page="marketplace" onclick="showPage('marketplace')">
+    <span>▣</span><small>Market</small>
+  </button>
+
+  <button data-page="notifications" onclick="showPage('notifications')">
+    <span>♢</span><small>Alerts</small>
+  </button>
+
+  <button data-page="menu" onclick="showPage('menu')">
+    <span>☰</span><small>Menu</small>
+  </button>
+
+</nav>
+
+<script>
+
+// CURRENT USER
+
+const currentUser = {
+  id:"maaz",
+  name:"Maaz Khan",
+  pic:"https://randomuser.me/api/portraits/men/32.jpg"
+};
+
+// DEMO USERS
+
+const users = [
+  {id:1,name:"Shah Fahad Muhammad Zai",pic:"https://randomuser.me/api/portraits/men/11.jpg"},
+  {id:2,name:"Bilal Ahmed",pic:"https://randomuser.me/api/portraits/men/22.jpg"},
+  {id:3,name:"Hassan Ali",pic:"https://randomuser.me/api/portraits/men/45.jpg"},
+  {id:4,name:"Hamza Khan",pic:"https://randomuser.me/api/portraits/men/33.jpg"},
+  {id:5,name:"Zain Malik",pic:"https://randomuser.me/api/portraits/men/55.jpg"}
+];
+
+// STORAGE
+
+function loadData(key, fallback) {
+  try {
+    const data=localStorage.getItem(key);
+    return data ? JSON.parse(data) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+let posts=loadData("fp_posts",[
+  {
+    id:1,
+    authorId:1,
+    name:"Shah Fahad Muhammad Zai",
+    pic:users[0].pic,
+    text:"Every new day is another opportunity to improve yourself. 💙",
+    image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900",
+    likes:245,
+    liked:false,
+    comments:[],
+    shares:12,
+    date:"2h"
+  },
+  {
+    id:2,
+    authorId:2,
+    name:"Bilal Ahmed",
+    pic:users[1].pic,
+    text:"Enjoying the little moments. Life is beautiful!",
+    image:"",
+    likes:87,
+    liked:false,
+    comments:[],
+    shares:3,
+    date:"5h"
+  },
+  {
+    id:3,
+    authorId:3,
+    name:"Hassan Ali",
+    pic:users[2].pic,
+    text:"What are you all doing today?",
+    image:"",
+    likes:52,
+    liked:false,
+    comments:[],
+    shares:4,
+    date:"8h"
+  }
+]);
+
+let requests=loadData("fp_requests",[
+  {id:10,name:"Ahmed Khan",pic:"https://randomuser.me/api/portraits/men/14.jpg"},
+  {id:11,name:"Ali Hassan",pic:"https://randomuser.me/api/portraits/men/19.jpg"}
+]);
+
+let friends=loadData("fp_friends",[]);
+let notifications=loadData("fp_notifications",[]);
+
+// SAVE
+
+function saveData() {
+  try {
+    localStorage.setItem("fp_posts",JSON.stringify(posts));
+    localStorage.setItem("fp_requests",JSON.stringify(requests));
+    localStorage.setItem("fp_friends",JSON.stringify(friends));
+    localStorage.setItem("fp_notifications",JSON.stringify(notifications));
+  } catch {
+    alert("Storage unavailable.");
+  }
+}
+
+// NAVIGATION
+
+function showPage(page) {
+
+  document.querySelectorAll(".page").forEach(p=>{
+    p.classList.remove("active");
+  });
+
+  document.getElementById(page).classList.add("active");
+
+  document.querySelectorAll(".bottom-navigation button")
+    .forEach(b=>{
+      b.classList.toggle("active",b.dataset.page===page);
+    });
+
+  document.querySelectorAll(".top-navigation button")
+    .forEach((b,i)=>{
+      b.classList.toggle("active",
+        ["home","friends","watch","marketplace","notifications","menu"][i]===page);
+    });
+
+  if(page==="profile") renderProfile();
+
+  window.scrollTo(0,0);
+}
+
+// SEARCH
+
+function toggleSearch() {
+  document.getElementById("searchBox").classList.toggle("show");
+}
+
+function searchPosts() {
+  const query=document.getElementById("searchInput").value.toLowerCase();
+
+  document.querySelectorAll(".post").forEach(post=>{
+    post.style.display=post.innerText.toLowerCase().includes(query)
+      ? "block":"none";
+  });
+}
+
+// CREATE POST
+
+function openCreate() {
+  showPage("create");
+}
+
+function createPost() {
+  const input=document.getElementById("postText");
+  const text=input.value.trim();
+
+  if(!text) {
+    alert("Please write something first.");
+    return;
+  }
+
+  posts.unshift({
+    id:Date.now(),
+    authorId:"maaz",
+    name:currentUser.name,
+    pic:currentUser.pic,
+    text:text,
+    image:"",
+    likes:0,
+    liked:false,
+    comments:[],
+    shares:0,
+    date:"Just now"
+  });
+
+  input.value="";
+  saveData();
+  renderAll();
+  showPage("home");
+}
+
+// LIKE: ONE LIKE PER USER
+
+function likePost(id) {
+  const post=posts.find(p=>p.id===id);
+
+  if(!post || post.liked) return;
+
+  post.liked=true;
+  post.likes++;
+
+  saveData();
+  renderAll();
+}
+
+// COMMENTS
+
+function addComment(id,inputId) {
+  const post=posts.find(p=>p.id===id);
+  const input=document.getElementById(inputId);
+  const text=input.value.trim();
+
+  if(!post || !text) return;
+
+  post.comments.push({
+    name:currentUser.name,
+    text:text
+  });
+
+  input.value="";
+  saveData();
+  renderAll();
+}
+
+// SHARE
+
+async function sharePost(id) {
+  const post=posts.find(p=>p.id===id);
+  if(!post)return;
+
+  const text=post.name+": "+post.text;
+
+  if(navigator.share) {
+    try {
+      await navigator.share({title:"Facepage",text:text});
+      post.shares++;
+      saveData();
+      renderAll();
+    } catch(e) {}
+  } else {
+    try {
+      await navigator.clipboard.writeText(text);
+      alert("Post text copied.");
+      post.shares++;
+      saveData();
+      renderAll();
+    } catch(e) {
+      alert("Sharing unavailable in this browser.");
+    }
+  }
+}
+
+// POST RENDER
+
+function renderPost(post) {
+
+  const article=document.createElement("article");
+  article.className="post";
+
+  const header=document.createElement("div");
+  header.className="post-header";
+
+  const avatar=document.createElement("img");
+  avatar.className="avatar";
+  avatar.src=post.pic;
+
+  const user=document.createElement("div");
+  user.className="post-user";
+
+  const name=document.createElement("h3");
+  name.textContent=post.name;
+
+  const time=document.createElement("div");
+  time.className="post-time";
+  time.textContent=post.date+" · 🌐";
+
+  user.append(name,time);
+
+  const menu=document.createElement("button");
+  menu.className="post-menu";
+  menu.textContent="•••";
+
+  header.append(avatar,user,menu);
+
+  const text=document.createElement("div");
+  text.className="post-text";
+  text.textContent=post.text;
+
+  article.append(header,text);
+
+  if(post.image) {
+    const image=document.createElement("img");
+    image.className="post-image";
+    image.src=post.image;
+    image.alt="Post image";
+    article.append(image);
+  }
+
+  const stats=document.createElement("div");
+  stats.className="post-stats";
+
+  const reactions=document.createElement("span");
+  reactions.innerHTML='<span class="reaction-icons">👍 ❤️</span> '+post.likes;
+
+  const counts=document.createElement("span");
+  counts.textContent=post.comments.length+" comments · "+post.shares+" shares";
+
+  stats.append(reactions,counts);
+
+  const actions=document.createElement("div");
+  actions.className="post-actions";
+
+  const like=document.createElement("button");
+  like.textContent=post.liked?"👍 Liked":"👍 Like";
+  if(post.liked)like.classList.add("liked");
+  like.onclick=()=>likePost(post.id);
+
+  const comment=document.createElement("button");
+  comment.textContent="▢ Comment";
+  comment.onclick=()=> {
+    article.querySelector(".comments").hidden=false;
+  };
+
+  const share=document.createElement("button");
+  share.textContent="↗ Share";
+  share.onclick=()=>sharePost(post.id);
+
+  actions.append(like,comment,share);
+
+  const comments=document.createElement("div");
+  comments.className="comments";
+  comments.hidden=true;
+
+  post.comments.forEach(c=>{
+    const item=document.createElement("div");
+    item.className="comment-item";
+
+    const author=document.createElement("strong");
+    author.textContent=c.name;
+
+    const body=document.createElement("span");
+    body.textContent=c.text;
+
+    item.append(author,body);
+    comments.append(item);
+  });
+
+  const form=document.createElement("div");
+  form.className="comment-input";
+
+  const input=document.createElement("input");
+  input.placeholder="Write a comment...";
+  input.id="comment-"+post.id;
+
+  const send=document.createElement("button");
+  send.textContent="Send";
+  send.onclick=()=>addComment(post.id,input.id);
+
+  form.append(input,send);
+  comments.append(form);
+
+  article.append(stats,actions,comments);
+
+  return article;
+}
+
+// FEED
+
+function renderFeed() {
+  const feed=document.getElementById("feed");
+  feed.innerHTML="";
+
+  posts.forEach(post=>{
+    feed.append(renderPost(post));
+  });
+}
+
+// FRIEND REQUESTS
+
+function acceptRequest(id) {
+  const person=requests.find(p=>p.id===id);
+  if(!person)return;
+
+  friends.push(person);
+  requests=requests.filter(p=>p.id!==id);
+
+  notifications.unshift(person.name+" is now your friend.");
+
+  saveData();
+  renderAll();
+}
+
+function renderRequests() {
+  const area=document.getElementById("requests");
+  area.innerHTML="";
+
+  if(!requests.length) {
+    area.innerHTML='<div class="empty">No friend requests.</div>';
+    return;
+  }
+
+  requests.forEach(person=>{
+    const row=document.createElement("div");
+    row.className="person";
+
+    const img=document.createElement("img");
+    img.className="avatar";
+    img.src=person.pic;
+
+    const info=document.createElement("div");
+    info.className="person-info";
+
+    const name=document.createElement("strong");
+    name.textContent=person.name;
+
+    const small=document.createElement("small");
+    small.textContent="Friend request";
+
+    info.append(name,small);
+
+    const button=document.createElement("button");
+    button.className="primary-btn";
+    button.textContent="Confirm";
+    button.onclick=()=>acceptRequest(person.id);
+
+    row.append(img,info,button);
+    area.append(row);
+  });
+}
+
+// SUGGESTIONS
+
+function renderSuggestions() {
+  const area=document.getElementById("suggestions");
+  const query=document.getElementById("peopleSearch").value.toLowerCase();
+
+  area.innerHTML="";
+
+  const available=users.filter(p=>
+    p.name.toLowerCase().includes(query) &&
+    !friends.some(f=>f.id===p.id) &&
+    !requests.some(r=>r.id===p.id)
+  );
+
+  available.forEach(person=>{
+    const row=document.createElement("div");
+    row.className="person";
+
+    const img=document.createElement("img");
+    img.className="avatar";
+    img.src=person.pic;
+
+    const info=document.createElement("div");
+    info.className="person-info";
+
+    const name=document.createElement("strong");
+    name.textContent=person.name;
+
+    const small=document.createElement("small");
+    small.textContent="Suggested for you";
+
+    info.append(name,small);
+
+    const button=document.createElement("button");
+    button.className="primary-btn";
+    button.textContent="Add Friend";
+
+    button.onclick=()=>{
+      requests.push(person);
+      saveData();
+      renderAll();
+    };
+
+    row.append(img,info,button);
+    area.append(row);
+  });
+}
+
+// FRIEND LIST
+
+function renderFriends() {
+  const area=document.getElementById("friendList");
+  area.innerHTML="";
+
+  if(!friends.length) {
+    area.innerHTML='<div class="empty">No friends yet.</div>';
+    return;
+  }
+
+  friends.forEach(person=>{
+    const row=document.createElement("div");
+    row.className="person";
+
+    const img=document.createElement("img");
+    img.className="avatar";
+    img.src=person.pic;
+
+    const info=document.createElement("div");
+    info.className="person-info";
+
+    const name=document.createElement("strong");
+    name.textContent=person.name;
+
+    const small=document.createElement("small");
+    small.textContent="Friend";
+
+    info.append(name,small);
+    row.append(img,info);
+    area.append(row);
+  });
+}
+
+// STORIES
+
+function renderStories() {
+  const area=document.getElementById("stories");
+
+  users.slice(0,4).forEach(person=>{
+    const story=document.createElement("div");
+    story.className="story";
+
+    const img=document.createElement("img");
+    img.src=person.pic;
+
+    const name=document.createElement("div");
+    name.className="story-name";
+    name.textContent=person.name.split(" ")[0];
+
+    story.append(img,name);
+    area.append(story);
+  });
+}
+
+// NOTIFICATIONS
+
+function renderNotifications() {
+  const area=document.getElementById("notificationList");
+  area.innerHTML="";
+
+  const items=[
+    ...requests.map(p=>p.name+" sent you a friend request."),
+    ...notifications
+  ];
+
+  if(!items.length) {
+    area.innerHTML='<div class="empty">No notifications yet.</div>';
+    return;
+  }
+
+  items.forEach(message=>{
+    const row=document.createElement("div");
+    row.className="person";
+    row.textContent="🔵  "+message;
+    area.append(row);
+  });
+}
+
+// PROFILE
+
+function renderProfile() {
+  const area=document.getElementById("myPosts");
+  area.innerHTML="";
+
+  const mine=posts.filter(p=>p.authorId==="maaz");
+
+  if(!mine.length) {
+    area.innerHTML='<div class="empty">No posts yet.</div>';
+    return;
+  }
+
+  mine.forEach(post=>area.append(renderPost(post)));
+}
+
+// ALL
+
+function renderAll() {
+  renderFeed();
+  renderRequests();
+  renderSuggestions();
+  renderFriends();
+  renderNotifications();
+  renderProfile();
+}
+
+renderStories();
+renderAll();
+
+</script>
+
+</body>
+</html>
+
+<style>
+/* FACEPAGE FIX PATCH */
+
+.top-navigation {
+  display: none !important;
+}
+
+#feed {
+  display: block !important;
+  min-height: 100px;
+}
+
+#feed:empty::after {
+  content: "No posts available yet.";
+  display: block;
+  padding: 35px 15px;
+  text-align: center;
+  color: #65676b;
+  background: white;
+}
+
+.post {
+  display: block !important;
+  margin-top: 10px !important;
+  background: white;
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.post-header {
+  min-height: 65px;
+}
+
+.post-user h3 {
+  color: #050505;
+}
+
+.post-image {
+  display: block;
+  width: 100%;
+}
+
+.bottom-navigation {
+  display: flex !important;
+  z-index: 999;
+}
+</style>
+
+<script>
+
+/* RESTORE FEED IF EMPTY */
+
+if (!Array.isArray(posts) || posts.length === 0) {
+
+  posts = [
+    {
+      id: 101,
+      authorId: 1,
+      name: "Shah Fahad Muhammad Zai",
+      pic: "https://randomuser.me/api/portraits/men/11.jpg",
+      text: "Welcome to Facepage! Connect with friends and share your moments.",
+      image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900",
+      likes: 245,
+      liked: false,
+      comments: [],
+      shares: 12,
+      date: "2h"
+    },
+    {
+      id: 102,
+      authorId: 2,
+      name: "Bilal Ahmed",
+      pic: "https://randomuser.me/api/portraits/men/22.jpg",
+      text: "Enjoying the beautiful moments of life!",
+      image: "",
+      likes: 87,
+      liked: false,
+      comments: [],
+      shares: 3,
+      date: "5h"
+    },
+    {
+      id: 103,
+      authorId: 3,
+      name: "Hassan Ali",
+      pic: "https://randomuser.me/api/portraits/men/45.jpg",
+      text: "What is everyone doing today?",
+      image: "",
+      likes: 52,
+      liked: false,
+      comments: [],
+      shares: 4,
+      date: "8h"
+    }
+  ];
+
+  saveData();
+}
+
+/* REFRESH FEED */
+
+renderFeed();
+
+/* REFRESH OTHER SECTIONS */
+
+renderRequests();
+renderSuggestions();
+renderFriends();
+renderNotifications();
+renderProfile();
+
+</script>
+
+<style>
+/* FACEPAGE INTERACTION UPGRADE */
+
+.post-actions button {
+  font-size:12px !important;
+  white-space:nowrap;
+}
+
+.post-actions .save-post-btn {
+  color:#65676b;
+}
+
+.post-actions .save-post-btn.saved {
+  color:#1877f2;
+}
+
+/* SHARE MENU */
+
+.share-overlay {
+  position:fixed;
+  inset:0;
+  background:#0008;
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.share-box {
+  background:white;
+  width:100%;
+  max-width:350px;
+  border-radius:16px;
+  padding:20px;
+}
+
+.share-box h3 {
+  margin-bottom:8px;
+  font-size:19px;
+}
+
+.share-box p {
+  color:#65676b;
+  font-size:13px;
+  margin-bottom:18px;
+}
+
+.share-option {
+  display:block;
+  width:100%;
+  padding:13px;
+  border:0;
+  border-radius:9px;
+  margin-top:9px;
+  font-size:15px;
+  font-weight:bold;
+  background:#f0f2f5;
+  color:#18191a;
+  text-align:center;
+  text-decoration:none;
+}
+
+.share-close {
+  background:#1877f2;
+  color:white;
+}
+</style>
+
+<script>
+
+/* 1. LIKE AND UNLIKE FIX */
+
+window.likePost = function(id) {
+
+  const post = posts.find(p => p.id === id);
+
+  if (!post) return;
+
+  if (post.liked) {
+    post.liked = false;
+    post.likes = Math.max(0, post.likes - 1);
+  } else {
+    post.liked = true;
+    post.likes++;
+  }
+
+  saveData();
+  renderAll();
+};
+
+
+/* 2. SHARE SYSTEM */
+
+window.sharePost = async function(id) {
+
+  const post = posts.find(p => p.id === id);
+
+  if (!post) return;
+
+  const shareText = post.name + "\n\n" + post.text +
+                    "\n\nShared via Facepage";
+
+  // Native Android sharing
+  if (navigator.share) {
+
+    try {
+      await navigator.share({
+        title: "Facepage Post",
+        text: shareText
+      });
+
+      post.shares++;
+      saveData();
+      renderAll();
+      return;
+
+    } catch(error) {
+
+      if (error.name === "AbortError") return;
+
+    }
+  }
+
+  // Fallback sharing menu
+  document.getElementById("facepageShare")?.remove();
+
+  const overlay = document.createElement("div");
+  overlay.id = "facepageShare";
+  overlay.className = "share-overlay";
+
+  const box = document.createElement("div");
+  box.className = "share-box";
+
+  const heading = document.createElement("h3");
+  heading.textContent = "Share Post";
+
+  const description = document.createElement("p");
+  description.textContent = "Choose where you want to share this post.";
+
+  const whatsapp = document.createElement("a");
+  whatsapp.className = "share-option";
+  whatsapp.textContent = "Share on WhatsApp";
+  whatsapp.href = "https://wa.me/?text=" + encodeURIComponent(shareText);
+  whatsapp.target = "_blank";
+
+  const telegram = document.createElement("a");
+  telegram.className = "share-option";
+  telegram.textContent = "Share on Telegram";
+  telegram.href = "https://t.me/share/url?text=" +
+                  encodeURIComponent(shareText);
+  telegram.target = "_blank";
+
+  const close = document.createElement("button");
+  close.className = "share-option share-close";
+  close.textContent = "Cancel";
+
+  close.onclick = () => overlay.remove();
+
+  [whatsapp, telegram].forEach(link => {
+
+    link.onclick = () => {
+
+      post.shares++;
+      saveData();
+
+      setTimeout(() => {
+        overlay.remove();
+        renderAll();
+      }, 500);
+
+    };
+
+  });
+
+  box.append(heading, description, whatsapp, telegram, close);
+  overlay.append(box);
+
+  overlay.onclick = event => {
+    if(event.target === overlay) overlay.remove();
+  };
+
+  document.body.append(overlay);
+};
+
+
+/* 3. SAVE POST SYSTEM */
+
+let savedPosts = loadData("fp_saved_posts", []);
+
+function toggleSavedPost(id) {
+
+  if(savedPosts.includes(id)) {
+
+    savedPosts = savedPosts.filter(item => item !== id);
+
+  } else {
+
+    savedPosts.push(id);
+
+  }
+
+  localStorage.setItem(
+    "fp_saved_posts",
+    JSON.stringify(savedPosts)
+  );
+
+  renderAll();
+}
+
+
+/* 4. ADD SAVE BUTTON TO POSTS */
+
+function addSaveButtons() {
+
+  document.querySelectorAll(".post").forEach(postElement => {
+
+    const actions = postElement.querySelector(".post-actions");
+
+    if(!actions || actions.querySelector(".save-post-btn")) return;
+
+    const buttons = actions.querySelectorAll("button");
+
+    const postIndex = [...document.querySelectorAll(".post")].indexOf(postElement);
+
+    // Match the rendered post using its order in the feed/profile
+    const visiblePosts = [...posts];
+
+    const post = visiblePosts[postIndex];
+
+    if(!post) return;
+
+    const button = document.createElement("button");
+
+    button.className = "save-post-btn";
+
+    function updateButton() {
+
+      const isSaved = savedPosts.includes(post.id);
+
+      button.textContent = isSaved ? "★ Saved" : "☆ Save";
+
+      button.classList.toggle("saved", isSaved);
+
+    }
+
+    updateButton();
+
+    button.onclick = () => toggleSavedPost(post.id);
+
+    actions.append(button);
+
+  });
+
+}
+
+
+/* 5. CONNECT SAVE BUTTONS TO FEED */
+
+const originalFacepageRenderFeed = window.renderFeed;
+
+window.renderFeed = function() {
+
+  originalFacepageRenderFeed();
+
+  addSaveButtons();
+
+};
+
+
+/* 6. CONNECT SAVE BUTTONS TO PROFILE */
+
+const originalFacepageRenderProfile = window.renderProfile;
+
+window.renderProfile = function() {
+
+  originalFacepageRenderProfile();
+
+  addSaveButtons();
+
+};
+
+
+/* 7. INITIAL REFRESH */
+
+renderAll();
+
+</script>
+
+<style>
+/* FACEPAGE PROFILE & FRIENDS */
+
+.profile-edit-btn {
+  margin-top:12px;
+  padding:10px 22px;
+  border:0;
+  border-radius:8px;
+  background:#1877f2;
+  color:white;
+  font-weight:bold;
+}
+
+.profile-modal {
+  position:fixed;
+  inset:0;
+  z-index:2000;
+  background:#0008;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
+
+.profile-modal-box {
+  background:white;
+  border-radius:16px;
+  padding:20px;
+  width:100%;
+  max-width:380px;
+  max-height:85vh;
+  overflow:auto;
+}
+
+.profile-modal-box h2 {
+  margin-bottom:15px;
+}
+
+.profile-modal-box label {
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin-top:12px;
+}
+
+.profile-modal-box input,
+.profile-modal-box textarea {
+  width:100%;
+  padding:12px;
+  margin-top:6px;
+  border:1px solid #ddd;
+  border-radius:8px;
+}
+
+.profile-modal-actions {
+  display:flex;
+  gap:10px;
+  margin-top:18px;
+}
+
+.profile-modal-actions button {
+  flex:1;
+  padding:12px;
+  border:0;
+  border-radius:8px;
+  font-weight:bold;
+}
+
+.profile-person-actions {
+  display:flex;
+  gap:5px;
+}
+
+.profile-person-actions button {
+  font-size:12px;
+}
+
+.profile-name-link {
+  cursor:pointer;
+}
+
+.profile-name-link:hover {
+  color:#1877f2;
+}
+</style>
+
+<script>
+
+/* 1. LOAD USER PROFILE */
+
+const savedProfile = loadData("fp_profile", {
+  name:"Maaz Khan",
+  pic:"https://randomuser.me/api/portraits/men/32.jpg",
+  bio:"Welcome to my Facepage profile."
+});
+
+currentUser.name = savedProfile.name;
+currentUser.pic = savedProfile.pic;
+
+
+/* 2. OUTGOING REQUESTS */
+
+let sentRequests = loadData("fp_sent_requests", []);
+
+function saveFriendData() {
+  localStorage.setItem("fp_sent_requests",
+    JSON.stringify(sentRequests));
+
+  localStorage.setItem("fp_profile",
+    JSON.stringify({
+      name:currentUser.name,
+      pic:currentUser.pic,
+      bio:currentUser.bio || ""
+    }));
+}
+
+
+/* 3. PROFILE EDITOR */
+
+function openProfileEditor() {
+
+  document.getElementById("profileEditor")?.remove();
+
+  const modal = document.createElement("div");
+  modal.id = "profileEditor";
+  modal.className = "profile-modal";
+
+  const box = document.createElement("div");
+  box.className = "profile-modal-box";
+
+  box.innerHTML = `
+    <h2>Edit Profile</h2>
+
+    <label>Full Name</label>
+    <input id="editName" maxlength="50">
+
+    <label>Profile Picture URL</label>
+    <input id="editPicture" placeholder="Paste image URL">
+
+    <label>Bio</label>
+    <textarea id="editBio" maxlength="150"
+      placeholder="Write something about yourself"></textarea>
+
+    <div class="profile-modal-actions">
+      <button id="saveProfileBtn"
+        style="background:#1877f2;color:white">
+        Save Changes
+      </button>
+
+      <button id="cancelProfileBtn"
+        style="background:#e4e6eb">
+        Cancel
+      </button>
+    </div>
+  `;
+
+  modal.append(box);
+  document.body.append(modal);
+
+  document.getElementById("editName").value=currentUser.name;
+  document.getElementById("editPicture").value=currentUser.pic;
+  document.getElementById("editBio").value=currentUser.bio || "";
+
+  document.getElementById("cancelProfileBtn").onclick=()=>{
+    modal.remove();
+  };
+
+  document.getElementById("saveProfileBtn").onclick=()=>{
+
+    const name=document.getElementById("editName").value.trim();
+    const pic=document.getElementById("editPicture").value.trim();
+    const bio=document.getElementById("editBio").value.trim();
+
+    if(!name) {
+      alert("Please enter your name.");
+      return;
+    }
+
+    if(pic && !/^https?:\/\/\S+$/i.test(pic)) {
+      alert("Please enter a valid image URL.");
+      return;
+    }
+
+    currentUser.name=name;
+    currentUser.pic=pic || savedProfile.pic;
+    currentUser.bio=bio;
+
+    saveFriendData();
+
+    posts.forEach(post=>{
+      if(post.authorId==="maaz") {
+        post.name=name;
+        post.pic=currentUser.pic;
+      }
+    });
+
+    saveData();
+
+    modal.remove();
+    renderAll();
+    renderProfile();
+
+    alert("Profile updated successfully!");
+  };
+}
+
+
+/* 4. PROFILE DISPLAY */
+
+function openUserProfile(personId) {
+
+  const person=users.find(u=>u.id===personId);
+
+  if(!person)return;
+
+  document.getElementById("userProfileModal")?.remove();
+
+  const modal=document.createElement("div");
+  modal.id="userProfileModal";
+  modal.className="profile-modal";
+
+  const box=document.createElement("div");
+  box.className="profile-modal-box";
+
+  const title=document.createElement("h2");
+  title.textContent=person.name;
+
+  const img=document.createElement("img");
+  img.src=person.pic;
+  img.style.cssText=
+    "width:90px;height:90px;border-radius:50%;object-fit:cover;display:block;margin:15px auto";
+
+  const description=document.createElement("p");
+  description.textContent="Facepage member";
+  description.style.textAlign="center";
+
+  const action=document.createElement("button");
+  action.className="primary-btn";
+  action.style.cssText="width:100%;margin-top:20px";
+
+  const isFriend=friends.some(f=>f.id===person.id);
+  const isPending=sentRequests.includes(person.id);
+
+  action.textContent=isFriend ? "Friends" :
+    isPending ? "Request Sent" : "Add Friend";
+
+  action.disabled=isFriend || isPending;
+
+  action.onclick=()=>{
+    sendFriendRequest(person.id);
+    modal.remove();
+    renderAll();
+  };
+
+  const close=document.createElement("button");
+  close.className="grey-btn";
+  close.style.cssText="width:100%;margin-top:10px";
+  close.textContent="Close";
+  close.onclick=()=>modal.remove();
+
+  box.append(title,img,description,action,close);
+  modal.append(box);
+  document.body.append(modal);
+}
+
+
+/* 5. SEND FRIEND REQUEST */
+
+function sendFriendRequest(id) {
+
+  if(friends.some(f=>f.id===id))return;
+  if(sentRequests.includes(id))return;
+
+  const person=users.find(u=>u.id===id);
+  if(!person)return;
+
+  sentRequests.push(id);
+
+  saveFriendData();
+
+  alert("Friend request sent to "+person.name);
+
+  renderAll();
+}
+
+
+/* 6. CANCEL SENT REQUEST */
+
+function cancelFriendRequest(id) {
+
+  sentRequests=sentRequests.filter(x=>x!==id);
+
+  saveFriendData();
+  renderAll();
+}
+
+
+/* 7. REJECT RECEIVED REQUEST */
+
+function rejectFriendRequest(id) {
+
+  requests=requests.filter(p=>p.id!==id);
+
+  saveData();
+  renderAll();
+}
+
+
+/* 8. REMOVE FRIEND */
+
+function removeFriend(id) {
+
+  const person=friends.find(p=>p.id===id);
+
+  if(!person)return;
+
+  if(!confirm("Remove "+person.name+" from your friends?"))return;
+
+  friends=friends.filter(p=>p.id!==id);
+
+  saveData();
+  renderAll();
+}
+
+
+/* 9. BETTER FRIEND REQUEST DISPLAY */
+
+window.renderRequests=function() {
+
+  const area=document.getElementById("requests");
+  area.innerHTML="";
+
+  if(!requests.length) {
+    area.innerHTML='<div class="empty">No incoming requests.</div>';
+    return;
+  }
+
+  requests.forEach(person=>{
+
+    const row=document.createElement("div");
+    row.className="person";
+
+    const img=document.createElement("img");
+    img.className="avatar";
+    img.src=person.pic;
+
+    const info=document.createElement("div");
+    info.className="person-info";
+
+    const name=document.createElement("strong");
+    name.textContent=person.name;
+
+    const small=document.createElement("small");
+    small.textContent="Sent you a friend request";
+
+    info.append(name,small);
+
+    const buttons=document.createElement("div");
+    buttons.className="profile-person-actions";
+
+    const accept=document.createElement("button");
+    accept.className="primary-btn";
+    accept.textContent="Confirm";
+    accept.onclick=()=>acceptRequest(person.id);
+
+    const reject=document.createElement("button");
+    reject.className="grey-btn";
+    reject.textContent="Delete";
+    reject.onclick=()=>rejectFriendRequest(person.id);
+
+    buttons.append(accept,reject);
+    row.append(img,info,buttons);
+    area.append(row);
+  });
+};
+
+
+/* 10. SUGGESTED PEOPLE + SENT REQUESTS */
+
+window.renderSuggestions=function() {
+
+  const area=document.getElementById("suggestions");
+  const query=document.getElementById("peopleSearch").value.toLowerCase();
+
+  area.innerHTML="";
+
+  users.filter(person=>
+    person.name.toLowerCase().includes(query) &&
+    !friends.some(f=>f.id===person.id)
+  ).forEach(person=>{
+
+    const row=document.createElement("div");
+    row.className="person";
+
+    const img=document.createElement("img");
+    img.className="avatar";
+    img.src=person.pic;
+
+    const info=document.createElement("div");
+    info.className="person-info";
+
+    const name=document.createElement("strong");
+    name.textContent=person.name;
+    name.className="profile-name-link";
+    name.onclick=()=>openUserProfile(person.id);
+
+    const small=document.createElement("small");
+    small.textContent="People you may know";
+
+    info.append(name,small);
+
+    const buttons=document.createElement("div");
+    buttons.className="profile-person-actions";
+
+    const action=document.createElement("button");
+
+    if(sentRequests.includes(person.id)) {
+      action.className="grey-btn";
+      action.textContent="Cancel";
+      action.onclick=()=>cancelFriendRequest(person.id);
+    } else {
+      action.className="primary-btn";
+      action.textContent="Add Friend";
+      action.onclick=()=>sendFriendRequest(person.id);
+    }
+
+    buttons.append(action);
+    row.append(img,info,buttons);
+    area.append(row);
+  });
+};
+
+
+/* 11. FRIEND LIST WITH REMOVE OPTION */
+
+window.renderFriends=function() {
+
+  const area=document.getElementById("friendList");
+  area.innerHTML="";
+
+  if(!friends.length) {
+    area.innerHTML='<div class="empty">No friends yet.</div>';
+    return;
+  }
+
+  friends.forEach(person=>{
+
+    const row=document.createElement("div");
+    row.className="person";
+
+    const img=document.createElement("img");
+    img.className="avatar";
+    img.src=person.pic;
+
+    const info=document.createElement("div");
+    info.className="person-info";
+
+    const name=document.createElement("strong");
+    name.textContent=person.name;
+
+    const small=document.createElement("small");
+    small.textContent="Facepage Friend";
+
+    info.append(name,small);
+
+    const remove=document.createElement("button");
+    remove.className="grey-btn";
+    remove.textContent="Remove";
+    remove.onclick=()=>removeFriend(person.id);
+
+    row.append(img,info,remove);
+    area.append(row);
+  });
+};
+
+
+/* 12. PROFILE SCREEN UPDATE */
+
+function addProfileEditorButton() {
+
+  const profile=document.getElementById("profile");
+
+  if(!profile)return;
+
+  const info=profile.querySelector(".profile-info");
+
+  if(!info || info.querySelector(".profile-edit-btn"))return;
+
+  const button=document.createElement("button");
+  button.className="profile-edit-btn";
+  button.textContent="Edit Profile";
+  button.onclick=openProfileEditor;
+
+  const bio=document.createElement("p");
+  bio.textContent=currentUser.bio || "Welcome to my Facepage profile.";
+
+  const oldBio=info.querySelector("p");
+  if(oldBio)oldBio.replaceWith(bio);
+
+  info.append(button);
+
+  const heading=info.querySelector("h2");
+  if(heading)heading.textContent=currentUser.name;
+
+  const avatar=info.querySelector(".profile-avatar");
+  if(avatar)avatar.src=currentUser.pic;
+}
+
+
+/* 13. UPDATE MENU PROFILE */
+
+function updateCurrentUserDisplay() {
+
+  document.querySelectorAll(
+    ".composer .avatar, #menu .person .avatar"
+  ).forEach(img=>{
+    img.src=currentUser.pic;
+  });
+
+  const menuName=document.querySelector("#menu .person-info strong");
+  if(menuName)menuName.textContent=currentUser.name;
+
+  addProfileEditorButton();
+}
+
+
+/* 14. CONNECT PROFILE UPDATE */
+
+const previousRenderAllPhase3=window.renderAll;
+
+window.renderAll=function() {
+
+  previousRenderAllPhase3();
+
+  updateCurrentUserDisplay();
+  addProfileEditorButton();
+};
+
+
+/* INITIAL DISPLAY */
+
+renderAll();
+
+</script>
+
+<style>
+/* FACEPAGE SOCIAL INTERACTIONS */
+
+.reaction-picker {
+  display:flex;
+  justify-content:space-around;
+  gap:5px;
+  padding:12px;
+  background:white;
+  border:1px solid #e4e6eb;
+  border-radius:14px;
+  margin:5px 10px;
+  box-shadow:0 2px 8px #0001;
+}
+
+.reaction-picker button {
+  border:0;
+  background:#f0f2f5;
+  border-radius:20px;
+  padding:8px;
+  font-size:21px;
+}
+
+.comment-tools {
+  display:flex;
+  gap:12px;
+  margin-top:8px;
+}
+
+.comment-tools button {
+  border:0;
+  background:none;
+  color:#65676b;
+  font-size:12px;
+  font-weight:bold;
+}
+
+.comment-replies {
+  margin:8px 0 8px 20px;
+  padding-left:10px;
+  border-left:2px solid #1877f2;
+}
+
+.reply-item {
+  background:#f0f2f5;
+  border-radius:12px;
+  padding:9px;
+  margin:5px 0;
+  font-size:13px;
+}
+
+.reaction-summary {
+  color:#65676b;
+  font-size:12px;
+}
+</style>
+
+<script>
+
+/* 1. REACTION SYSTEM */
+
+const reactionTypes = {
+  Like:"👍",
+  Love:"❤️",
+  Haha:"😂",
+  Wow:"😮",
+  Sad:"😢",
+  Angry:"😡"
+};
+
+function updateReaction(postId,type) {
+
+  const post=posts.find(p=>p.id===postId);
+  if(!post)return;
+
+  if(!post.reactionCounts) {
+    post.reactionCounts={};
+  }
+
+  const oldReaction=post.userReaction;
+
+  if(oldReaction===type) {
+    post.userReaction=null;
+    post.liked=false;
+  } else {
+    post.userReaction=type;
+    post.liked=true;
+  }
+
+  if(oldReaction) {
+    post.reactionCounts[oldReaction]=Math.max(
+      0,(post.reactionCounts[oldReaction]||0)-1
+    );
+  }
+
+  if(post.userReaction) {
+    post.reactionCounts[post.userReaction]=
+      (post.reactionCounts[post.userReaction]||0)+1;
+  }
+
+  post.likes=Object.values(post.reactionCounts)
+    .reduce((a,b)=>a+b,0);
+
+  saveData();
+  renderAll();
+}
+
+
+/* 2. COMMENT SYSTEM */
+
+window.addComment=function(id,inputId) {
+
+  const post=posts.find(p=>p.id===id);
+  const input=document.getElementById(inputId);
+
+  if(!post || !input)return;
+
+  const text=input.value.trim();
+  if(!text)return;
+
+  if(!Array.isArray(post.comments)) {
+    post.comments=[];
+  }
+
+  post.comments.push({
+    id:Date.now(),
+    name:currentUser.name,
+    text:text,
+    replies:[]
+  });
+
+  input.value="";
+  saveData();
+  renderAll();
+};
+
+
+/* 3. EDIT COMMENT */
+
+function editFacepageComment(postId,commentId) {
+
+  const post=posts.find(p=>p.id===postId);
+  if(!post)return;
+
+  const comment=post.comments.find(
+    c=>String(c.id)===String(commentId)
+  );
+
+  if(!comment || comment.name!==currentUser.name)return;
+
+  const updated=prompt("Edit your comment:",comment.text);
+
+  if(updated===null)return;
+
+  if(!updated.trim())return;
+
+  comment.text=updated.trim();
+
+  saveData();
+  renderAll();
+}
+
+
+/* 4. DELETE COMMENT */
+
+function deleteFacepageComment(postId,commentId) {
+
+  const post=posts.find(p=>p.id===postId);
+  if(!post)return;
+
+  const comment=post.comments.find(
+    c=>String(c.id)===String(commentId)
+  );
+
+  if(!comment || comment.name!==currentUser.name)return;
+
+  if(!confirm("Delete this comment?"))return;
+
+  post.comments=post.comments.filter(
+    c=>String(c.id)!==String(commentId)
+  );
+
+  saveData();
+  renderAll();
+}
+
+
+/* 5. REPLY SYSTEM */
+
+function replyToComment(postId,commentId) {
+
+  const post=posts.find(p=>p.id===postId);
+  if(!post)return;
+
+  const comment=post.comments.find(
+    c=>String(c.id)===String(commentId)
+  );
+
+  if(!comment)return;
+
+  const reply=prompt("Write your reply:");
+
+  if(!reply || !reply.trim())return;
+
+  if(!Array.isArray(comment.replies)) {
+    comment.replies=[];
+  }
+
+  comment.replies.push({
+    id:Date.now(),
+    name:currentUser.name,
+    text:reply.trim()
+  });
+
+  saveData();
+  renderAll();
+}
+
+
+/* 6. ENHANCE EXISTING POSTS */
+
+const originalReactionRenderPost=window.renderPost;
+
+window.renderPost=function(post) {
+
+  const article=originalReactionRenderPost(post);
+
+  const actions=article.querySelector(".post-actions");
+  const buttons=actions.querySelectorAll("button");
+
+  /* Reaction button */
+
+  const likeButton=buttons[0];
+
+  if(likeButton) {
+
+    likeButton.textContent=post.userReaction
+      ? reactionTypes[post.userReaction]+" "+post.userReaction
+      : "👍 Like";
+
+    likeButton.classList.toggle(
+      "liked",!!post.userReaction
+    );
+
+    likeButton.onclick=()=>{
+
+      const existing=article.querySelector(".reaction-picker");
+
+      if(existing) {
+        existing.remove();
+        return;
+      }
+
+      const picker=document.createElement("div");
+      picker.className="reaction-picker";
+
+      Object.entries(reactionTypes).forEach(([name,emoji])=>{
+
+        const button=document.createElement("button");
+        button.textContent=emoji;
+        button.title=name;
+
+        button.onclick=()=>{
+          updateReaction(post.id,name);
+        };
+
+        picker.append(button);
+      });
+
+      actions.after(picker);
+    };
+  }
+
+
+  /* Reaction summary */
+
+  const stats=article.querySelector(".post-stats");
+
+  if(stats) {
+
+    const summary=document.createElement("div");
+    summary.className="reaction-summary";
+
+    const counts=post.reactionCounts||{};
+
+    summary.textContent=Object.entries(counts)
+      .filter(([name,count])=>count>0)
+      .map(([name,count])=>
+        reactionTypes[name]+" "+count
+      ).join("   ");
+
+    if(summary.textContent) {
+      stats.prepend(summary);
+    }
+  }
+
+
+  /* Comment tools */
+
+  const commentItems=article.querySelectorAll(".comment-item");
+
+  commentItems.forEach((item,index)=>{
+
+    const comment=post.comments[index];
+    if(!comment)return;
+
+    if(!comment.id) {
+      comment.id=Date.now()+index;
+    }
+
+    if(!Array.isArray(comment.replies)) {
+      comment.replies=[];
+    }
+
+    const tools=document.createElement("div");
+    tools.className="comment-tools";
+
+    const reply=document.createElement("button");
+    reply.textContent="Reply";
+    reply.onclick=()=>replyToComment(post.id,comment.id);
+
+    tools.append(reply);
+
+    if(comment.name===currentUser.name) {
+
+      const edit=document.createElement("button");
+      edit.textContent="Edit";
+      edit.onclick=()=>editFacepageComment(
+        post.id,comment.id
+      );
+
+      const remove=document.createElement("button");
+      remove.textContent="Delete";
+      remove.onclick=()=>deleteFacepageComment(
+        post.id,comment.id
+      );
+
+      tools.append(edit,remove);
+    }
+
+    item.append(tools);
+
+    if(comment.replies.length) {
+
+      const replies=document.createElement("div");
+      replies.className="comment-replies";
+
+      comment.replies.forEach(r=>{
+
+        const replyItem=document.createElement("div");
+        replyItem.className="reply-item";
+
+        const author=document.createElement("strong");
+        author.textContent=r.name+": ";
+
+        const text=document.createElement("span");
+        text.textContent=r.text;
+
+        replyItem.append(author,text);
+        replies.append(replyItem);
+      });
+
+      item.append(replies);
+    }
+  });
+
+  return article;
+};
+
+
+/* 7. INITIAL REFRESH */
+
+renderAll();
+
+</script>
+
+<style>
+/* FACEPAGE NOTIFICATIONS CENTER */
+
+.fp-notification {
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  padding:14px 10px;
+  border-bottom:1px solid #e4e6eb;
+  cursor:pointer;
+}
+
+.fp-notification.unread {
+  background:#eaf3ff;
+}
+
+.fp-notification img {
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  object-fit:cover;
+  flex-shrink:0;
+}
+
+.fp-notification-content {
+  flex:1;
+  font-size:14px;
+  line-height:1.5;
+}
+
+.fp-notification-content small {
+  display:block;
+  color:#65676b;
+  margin-top:4px;
+}
+
+.fp-notification-dot {
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#1877f2;
+  margin-top:8px;
+}
+
+.fp-notification-toolbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-bottom:12px;
+}
+
+.fp-notification-toolbar button {
+  border:0;
+  padding:9px 12px;
+  border-radius:8px;
+  background:#e4e6eb;
+  font-weight:bold;
+}
+
+.fp-notification-tabs {
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  margin-bottom:10px;
+}
+
+.fp-notification-tabs button {
+  border:0;
+  background:#e4e6eb;
+  padding:9px 14px;
+  border-radius:20px;
+  white-space:nowrap;
+}
+
+.fp-notification-tabs button.active {
+  background:#e7f3ff;
+  color:#1877f2;
+}
+
+.fp-badge {
+  position:absolute;
+  top:3px;
+  right:12%;
+  min-width:17px;
+  height:17px;
+  background:#e41e3f;
+  color:white;
+  font-size:10px;
+  border-radius:20px;
+  display:grid;
+  place-items:center;
+  padding:0 4px;
+}
+</style>
+
+<script>
+
+/* 1. NOTIFICATION DATA */
+
+let fpNotificationData = loadData("fp_notification_data", []);
+
+function saveFPNotifications() {
+  localStorage.setItem(
+    "fp_notification_data",
+    JSON.stringify(fpNotificationData)
+  );
+}
+
+/* Convert previous notification strings */
+
+notifications.forEach(item => {
+  if(typeof item === "string") {
+    fpNotificationData.push({
+      id:Date.now()+Math.random(),
+      text:item,
+      type:"friend",
+      read:false,
+      pic:"https://randomuser.me/api/portraits/men/14.jpg",
+      time:"Recently"
+    });
+  }
+});
+
+function addFPNotification(type,text,pic) {
+
+  const item = {
+    id:Date.now()+Math.random(),
+    type:type,
+    text:text,
+    pic:pic || "https://randomuser.me/api/portraits/men/32.jpg",
+    read:false,
+    time:"Just now"
+  };
+
+  fpNotificationData.unshift(item);
+
+  if(fpNotificationData.length>100) {
+    fpNotificationData=fpNotificationData.slice(0,100);
+  }
+
+  saveFPNotifications();
+  renderFPNotifications();
+  updateFPBadge();
+}
+
+
+/* 2. NOTIFICATION FILTER */
+
+let fpNotificationFilter="all";
+
+function filterFPNotifications(type) {
+  fpNotificationFilter=type;
+  renderFPNotifications();
+}
+
+
+/* 3. MARK AS READ */
+
+function markFPRead(id) {
+  const item=fpNotificationData.find(n=>n.id===id);
+  if(!item)return;
+
+  item.read=true;
+  saveFPNotifications();
+  renderFPNotifications();
+  updateFPBadge();
+}
+
+function markAllFPRead() {
+  fpNotificationData.forEach(n=>n.read=true);
+  saveFPNotifications();
+  renderFPNotifications();
+  updateFPBadge();
+}
+
+
+/* 4. DELETE NOTIFICATION */
+
+function deleteFPNotification(id) {
+  fpNotificationData=fpNotificationData.filter(n=>n.id!==id);
+  saveFPNotifications();
+  renderFPNotifications();
+  updateFPBadge();
+}
+
+
+/* 5. NOTIFICATION BADGE */
+
+function updateFPBadge() {
+
+  const count=fpNotificationData.filter(n=>!n.read).length;
+
+  const navButton=document.querySelector(
+    '.bottom-navigation button[data-page="notifications"]'
+  );
+
+  if(!navButton)return;
+
+  navButton.querySelector(".fp-badge")?.remove();
+
+  if(count>0) {
+    const badge=document.createElement("span");
+    badge.className="fp-badge";
+    badge.textContent=count>99?"99+":count;
+    navButton.append(badge);
+  }
+}
+
+
+/* 6. RENDER NOTIFICATIONS */
+
+window.renderNotifications=function() {
+
+  const area=document.getElementById("notificationList");
+  if(!area)return;
+
+  area.innerHTML="";
+
+  const toolbar=document.createElement("div");
+  toolbar.className="fp-notification-toolbar";
+
+  const heading=document.createElement("strong");
+  heading.textContent="Notifications";
+
+  const readButton=document.createElement("button");
+  readButton.textContent="Mark all read";
+  readButton.onclick=markAllFPRead;
+
+  toolbar.append(heading,readButton);
+  area.append(toolbar);
+
+  const tabs=document.createElement("div");
+  tabs.className="fp-notification-tabs";
+
+  [
+    ["all","All"],
+    ["friend","Friends"],
+    ["like","Reactions"],
+    ["comment","Comments"],
+    ["reply","Replies"]
+  ].forEach(([type,label])=>{
+
+    const button=document.createElement("button");
+    button.textContent=label;
+
+    if(fpNotificationFilter===type) {
+      button.classList.add("active");
+    }
+
+    button.onclick=()=>filterFPNotifications(type);
+    tabs.append(button);
+  });
+
+  area.append(tabs);
+
+  const filtered=fpNotificationData.filter(item=>
+    fpNotificationFilter==="all" ||
+    item.type===fpNotificationFilter
+  );
+
+  if(!filtered.length) {
+    const empty=document.createElement("div");
+    empty.className="empty";
+    empty.textContent="No notifications yet.";
+    area.append(empty);
+    updateFPBadge();
+    return;
+  }
+
+  filtered.forEach(item=>{
+
+    const row=document.createElement("div");
+    row.className="fp-notification";
+
+    if(!item.read)row.classList.add("unread");
+
+    const img=document.createElement("img");
+    img.src=item.pic;
+
+    const content=document.createElement("div");
+    content.className="fp-notification-content";
+    content.textContent=item.text;
+
+    const time=document.createElement("small");
+    time.textContent=item.time || "Recently";
+    content.append(time);
+
+    const dot=document.createElement("span");
+    dot.className="fp-notification-dot";
+
+    const remove=document.createElement("button");
+    remove.textContent="×";
+    remove.style.cssText=
+      "border:0;background:none;font-size:21px;color:#65676b";
+
+    remove.onclick=(event)=>{
+      event.stopPropagation();
+      deleteFPNotification(item.id);
+    };
+
+    row.append(img,content);
+
+    if(!item.read)row.append(dot);
+
+    row.append(remove);
+
+    row.onclick=()=>markFPRead(item.id);
+
+    area.append(row);
+  });
+
+  updateFPBadge();
+};
+
+
+/* 7. REACTION NOTIFICATIONS */
+
+const originalFPReaction=window.updateReaction;
+
+window.updateReaction=function(postId,type) {
+
+  const post=posts.find(p=>p.id===postId);
+
+  if(post && post.authorId!=="maaz") {
+    addFPNotification(
+      "like",
+      currentUser.name+" reacted "+type+" to a post.",
+      currentUser.pic
+    );
+  }
+
+  originalFPReaction(postId,type);
+};
+
+
+/* 8. COMMENT NOTIFICATIONS */
+
+const originalFPComment=window.addComment;
+
+window.addComment=function(id,inputId) {
+
+  const post=posts.find(p=>p.id===id);
+  const input=document.getElementById(inputId);
+
+  if(!post || !input || !input.value.trim())return;
+
+  if(post.authorId!=="maaz") {
+    addFPNotification(
+      "comment",
+      currentUser.name+" commented on a post.",
+      currentUser.pic
+    );
+  }
+
+  originalFPComment(id,inputId);
+};
+
+
+/* 9. REPLY NOTIFICATIONS */
+
+const originalFPReply=window.replyToComment;
+
+window.replyToComment=function(postId,commentId) {
+
+  const post=posts.find(p=>p.id===postId);
+
+  if(post && post.authorId!=="maaz") {
+    addFPNotification(
+      "reply",
+      currentUser.name+" replied to a comment.",
+      currentUser.pic
+    );
+  }
+
+  originalFPReply(postId,commentId);
+};
+
+
+/* 10. FRIEND REQUEST NOTIFICATIONS */
+
+const originalFPAccept=window.acceptRequest;
+
+window.acceptRequest=function(id) {
+
+  const person=requests.find(p=>p.id===id);
+
+  originalFPAccept(id);
+
+  if(person) {
+    addFPNotification(
+      "friend",
+      "You are now friends with "+person.name+".",
+      person.pic
+    );
+  }
+};
+
+
+/* 11. INITIALIZATION */
+
+renderNotifications();
+updateFPBadge();
+
+</script>
+
+<style>
+/* FACEPAGE STORIES */
+.fp-story-section {
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+  padding:12px;
+  background:#fff;
+  scrollbar-width:none;
+}
+.fp-story-section::-webkit-scrollbar {display:none}
+.fp-story-card {
+  min-width:105px;
+  height:175px;
+  border-radius:12px;
+  overflow:hidden;
+  position:relative;
+  background:#e4e6eb;
+  cursor:pointer;
+  flex-shrink:0;
+}
+.fp-story-card img {
+  width:100%;height:100%;object-fit:cover;
+}
+.fp-story-card span {
+  position:absolute;bottom:9px;left:7px;
+  color:white;font-weight:bold;font-size:12px;
+  text-shadow:0 1px 4px #000;
+}
+.fp-story-add {
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;background:#f0f2f5;
+  color:#1877f2;font-size:30px;
+}
+.fp-story-add span {position:static;color:#333;text-shadow:none}
+.fp-story-avatar {
+  position:absolute;top:8px;left:8px;
+  width:35px;height:35px;border-radius:50%;
+  border:3px solid #1877f2;object-fit:cover;
+}
+#fpStoryViewer {
+  display:none;position:fixed;inset:0;
+  background:#111;z-index:99999;color:white;
+  align-items:center;justify-content:center;
+  flex-direction:column;
+}
+.fp-story-content {
+  width:min(100%,430px);height:100%;
+  position:relative;display:flex;
+  align-items:center;justify-content:center;
+  background:#222;
+}
+.fp-story-content img {
+  width:100%;height:100%;object-fit:contain;
+}
+.fp-story-text {
+  font-size:28px;text-align:center;
+  padding:25px;overflow-wrap:anywhere;
+}
+.fp-story-top {
+  position:absolute;top:15px;left:12px;right:12px;
+  z-index:3;
+}
+.fp-story-progress {
+  height:4px;background:#777;border-radius:5px;
+  overflow:hidden;margin-bottom:15px;
+}
+.fp-story-progress div {
+  height:100%;width:0;background:white;
+}
+.fp-story-close {
+  position:absolute;right:15px;top:28px;
+  z-index:5;background:#333;color:white;
+  border:0;border-radius:50%;padding:8px 12px;
+}
+.fp-story-actions {
+  position:absolute;bottom:20px;left:15px;right:15px;
+  display:flex;gap:8px;z-index:5;
+}
+.fp-story-actions button {
+  padding:12px;border:0;border-radius:8px;
+}
+</style>
+
+<div id="fpStoryViewer">
+  <button class="fp-story-close" onclick="fpCloseStory()">✕</button>
+  <div class="fp-story-content" id="fpStoryContent">
+    <div class="fp-story-top">
+      <div class="fp-story-progress"><div id="fpStoryProgress"></div></div>
+      <b id="fpStoryAuthor"></b>
+    </div>
+    <div id="fpStoryMedia"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  let fpStories = JSON.parse(localStorage.getItem("fp_stories") || "[]");
+  let fpCurrentStory = 0;
+  let fpTimer = null;
+
+  function fpSaveStories(){
+    localStorage.setItem("fp_stories",JSON.stringify(fpStories));
+  }
+
+  function fpCleanStories(){
+    const now = Date.now();
+    fpStories = fpStories.filter(s => now-s.createdAt < 86400000);
+    fpSaveStories();
+  }
+
+  function fpRenderStories(){
+    fpCleanStories();
+    let old = document.getElementById("fpStoriesArea");
+    if(!old){
+      old=document.createElement("div");
+      old.id="fpStoriesArea";
+      const feed=document.getElementById("feed");
+      if(feed) feed.parentNode.insertBefore(old,feed);
+      else document.body.prepend(old);
+    }
+
+    old.innerHTML=`
+      <div class="fp-story-section">
+        <div class="fp-story-card fp-story-add" onclick="fpCreateStory()">
+          <div>＋</div><span>Create Story</span>
+        </div>
+        ${fpStories.map((s,i)=>`
+          <div class="fp-story-card" onclick="fpOpenStory(${i})">
+            ${s.type==="image" ? `<img src="${s.content}">` : `<div style="height:100%;display:grid;place-items:center;background:#1877f2;color:white;padding:10px;text-align:center">${s.content}</div>`}
+            <img class="fp-story-avatar" src="${s.avatar || 'https://i.pravatar.cc/100?img=12'}">
+            <span>${s.author}</span>
+          </div>
+        `).join("")}
+      </div>`;
+  }
+
+  window.fpCreateStory=function(){
+    const choice=prompt("Type TEXT for a text story or PHOTO for an image URL:");
+    if(!choice)return;
+
+    if(choice.toLowerCase()==="text"){
+      const content=prompt("Write your story:");
+      if(!content)return;
+      fpStories.unshift({
+        author:"Maaz",
+        type:"text",
+        content:content,
+        createdAt:Date.now()
+      });
+    }else if(choice.toLowerCase()==="photo"){
+      const content=prompt("Paste a direct image URL:");
+      if(!content)return;
+      fpStories.unshift({
+        author:"Maaz",
+        type:"image",
+        content:content,
+        createdAt:Date.now()
+      });
+    }else{
+      alert("Please type TEXT or PHOTO.");
+      return;
+    }
+
+    fpSaveStories();
+    fpRenderStories();
+  };
+
+  window.fpOpenStory=function(index){
+    fpCurrentStory=index;
+    const s=fpStories[index];
+    if(!s)return;
+
+    document.getElementById("fpStoryViewer").style.display="flex";
+    document.getElementById("fpStoryAuthor").textContent=s.author;
+    document.getElementById("fpStoryMedia").innerHTML=
+      s.type==="image"
+      ? `<img src="${s.content}">`
+      : `<div class="fp-story-text">${s.content.replace(/</g,"&lt;").replace(/>/g,"&gt;")}</div>`;
+
+    const bar=document.getElementById("fpStoryProgress");
+    bar.style.transition="none";
+    bar.style.width="0%";
+    clearTimeout(fpTimer);
+
+    setTimeout(()=>{
+      bar.style.transition="width 5s linear";
+      bar.style.width="100%";
+    },50);
+
+    fpTimer=setTimeout(()=>{
+      fpNextStory();
+    },5000);
+  };
+
+  window.fpNextStory=function(){
+    clearTimeout(fpTimer);
+    if(fpCurrentStory+1<fpStories.length){
+      fpOpenStory(fpCurrentStory+1);
+    }else{
+      fpCloseStory();
+    }
+  };
+
+  window.fpCloseStory=function(){
+    clearTimeout(fpTimer);
+    document.getElementById("fpStoryViewer").style.display="none";
+  };
+
+  fpCleanStories();
+  fpRenderStories();
+})();
+</script>
+
+<style>
+/* FACEPAGE MESSENGER */
+#fpMessenger {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:99990;
+  background:#f0f2f5;
+  flex-direction:column;
+}
+.fp-msg-header {
+  background:white;
+  padding:14px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  border-bottom:1px solid #ddd;
+}
+.fp-msg-header button {
+  border:0;background:none;font-size:22px;
+}
+.fp-msg-list {
+  flex:1;overflow-y:auto;padding:12px;
+}
+.fp-chat-person {
+  display:flex;align-items:center;gap:12px;
+  padding:13px;background:white;
+  border-bottom:1px solid #eee;cursor:pointer;
+}
+.fp-chat-person img {
+  width:48px;height:48px;border-radius:50%;
+}
+.fp-chat-person b {font-size:15px}
+.fp-chat-person small {color:#65676b}
+.fp-chat-window {
+  flex:1;overflow-y:auto;padding:14px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.fp-bubble {
+  max-width:78%;padding:11px 14px;
+  border-radius:18px;font-size:15px;
+  overflow-wrap:anywhere;
+}
+.fp-bubble.me {
+  background:#1877f2;color:white;
+  align-self:flex-end;border-bottom-right-radius:5px;
+}
+.fp-bubble.them {
+  background:#e4e6eb;color:#050505;
+  align-self:flex-start;border-bottom-left-radius:5px;
+}
+.fp-msg-time {
+  font-size:10px;opacity:.7;margin-top:5px;
+}
+.fp-msg-input {
+  background:white;padding:10px;
+  display:flex;gap:8px;
+}
+.fp-msg-input input {
+  flex:1;min-width:0;border:0;
+  background:#f0f2f5;border-radius:22px;
+  padding:12px;
+}
+.fp-msg-input button {
+  background:#1877f2;color:white;
+  border:0;border-radius:50%;
+  width:43px;height:43px;font-size:18px;
+}
+.fp-unread {
+  background:#1877f2;color:white;
+  border-radius:20px;padding:3px 8px;
+  font-size:11px;margin-left:auto;
+}
+</style>
+
+<div id="fpMessenger">
+  <div class="fp-msg-header">
+    <button onclick="fpShowChats()">←</button>
+    <b id="fpChatTitle">Messenger</b>
+    <button style="margin-left:auto" onclick="fpCloseMessenger()">✕</button>
+  </div>
+  <div id="fpChatList" class="fp-msg-list"></div>
+  <div id="fpChatWindow" class="fp-chat-window" style="display:none"></div>
+  <div id="fpChatInput" class="fp-msg-input" style="display:none">
+    <input id="fpMessageText" placeholder="Aa" maxlength="1000">
+    <button onclick="fpSendMessage()">➤</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  const people=[
+    {id:"bilal",name:"Bilal Ahmed",avatar:"https://i.pravatar.cc/100?img=12"},
+    {id:"hassan",name:"Hassan Ali",avatar:"https://i.pravatar.cc/100?img=13"},
+    {id:"fahad",name:"Shah Fahad",avatar:"https://i.pravatar.cc/100?img=14"}
+  ];
+
+  let chats=JSON.parse(localStorage.getItem("fp_messages")||"{}");
+  let activeChat=null;
+
+  function save(){
+    localStorage.setItem("fp_messages",JSON.stringify(chats));
+  }
+
+  function person(id){
+    return people.find(p=>p.id===id);
+  }
+
+  window.fpOpenMessenger=function(){
+    document.getElementById("fpMessenger").style.display="flex";
+    fpShowChats();
+  };
+
+  window.fpCloseMessenger=function(){
+    document.getElementById("fpMessenger").style.display="none";
+  };
+
+  window.fpShowChats=function(){
+    activeChat=null;
+    document.getElementById("fpChatTitle").textContent="Messenger";
+    document.getElementById("fpChatList").style.display="block";
+    document.getElementById("fpChatWindow").style.display="none";
+    document.getElementById("fpChatInput").style.display="none";
+
+    document.getElementById("fpChatList").innerHTML=people.map(p=>{
+      const msgs=chats[p.id]||[];
+      const last=msgs[msgs.length-1];
+      return `
+        <div class="fp-chat-person" onclick="fpOpenChat('${p.id}')">
+          <img src="${p.avatar}">
+          <div>
+            <b>${p.name}</b><br>
+            <small>${last ? last.text.replace(/</g,"&lt;").replace(/>/g,"&gt;") : "Start a conversation"}</small>
+          </div>
+        </div>`;
+    }).join("");
+  };
+
+  window.fpOpenChat=function(id){
+    const p=person(id);
+    if(!p)return;
+    activeChat=id;
+
+    document.getElementById("fpChatTitle").textContent=p.name;
+    document.getElementById("fpChatList").style.display="none";
+    document.getElementById("fpChatWindow").style.display="flex";
+    document.getElementById("fpChatInput").style.display="flex";
+
+    fpRenderMessages();
+  };
+
+  function fpRenderMessages(){
+    const box=document.getElementById("fpChatWindow");
+    const msgs=chats[activeChat]||[];
+
+    box.innerHTML=msgs.map(m=>`
+      <div class="fp-bubble ${m.sender==="me"?"me":"them"}">
+        ${m.text.replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+        <div class="fp-msg-time">${new Date(m.time).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}</div>
+      </div>
+    `).join("");
+
+    box.scrollTop=box.scrollHeight;
+  }
+
+  window.fpSendMessage=function(){
+    const input=document.getElementById("fpMessageText");
+    const text=input.value.trim();
+    if(!text||!activeChat)return;
+
+    if(!chats[activeChat])chats[activeChat]=[];
+
+    chats[activeChat].push({
+      sender:"me",
+      text:text,
+      time:Date.now()
+    });
+
+    save();
+    input.value="";
+    fpRenderMessages();
+  };
+
+  document.getElementById("fpMessageText").addEventListener("keydown",e=>{
+    if(e.key==="Enter")fpSendMessage();
+  });
+
+})();
+</script>
+
+<style>
+/* FACEPAGE SEARCH */
+#fpSearchPanel {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#f0f2f5;
+  z-index:99995;
+  flex-direction:column;
+}
+.fp-search-header {
+  background:white;
+  display:flex;
+  gap:10px;
+  padding:12px;
+  align-items:center;
+}
+.fp-search-header input {
+  flex:1;
+  min-width:0;
+  border:0;
+  outline:0;
+  background:#f0f2f5;
+  padding:13px 16px;
+  border-radius:25px;
+  font-size:16px;
+}
+.fp-search-header button {
+  border:0;
+  background:none;
+  font-size:22px;
+}
+.fp-search-tabs {
+  display:flex;
+  gap:8px;
+  padding:12px;
+  background:white;
+  overflow-x:auto;
+}
+.fp-search-tabs button {
+  border:0;
+  background:#e4e6eb;
+  padding:9px 17px;
+  border-radius:20px;
+}
+.fp-search-tabs button.active {
+  background:#e7f3ff;
+  color:#1877f2;
+}
+#fpSearchResults {
+  overflow-y:auto;
+  padding:12px;
+}
+.fp-search-result {
+  background:white;
+  padding:13px;
+  margin-bottom:9px;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  cursor:pointer;
+}
+.fp-search-result img {
+  width:48px;height:48px;
+  border-radius:50%;object-fit:cover;
+}
+.fp-search-result small {
+  display:block;color:#65676b;margin-top:4px;
+}
+.fp-no-result {
+  text-align:center;color:#65676b;padding:35px;
+}
+</style>
+
+<div id="fpSearchPanel">
+  <div class="fp-search-header">
+    <button onclick="fpCloseSearch()">←</button>
+    <input id="fpSearchInput" placeholder="Search Facepage..." autocomplete="off">
+  </div>
+  <div class="fp-search-tabs">
+    <button class="active" onclick="fpSearchType('all',this)">All</button>
+    <button onclick="fpSearchType('people',this)">People</button>
+    <button onclick="fpSearchType('posts',this)">Posts</button>
+  </div>
+  <div id="fpSearchResults">
+    <div class="fp-no-result">Search for people or posts</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  let searchType="all";
+
+  window.fpOpenSearch=function(){
+    document.getElementById("fpSearchPanel").style.display="flex";
+    document.getElementById("fpSearchInput").focus();
+  };
+
+  window.fpCloseSearch=function(){
+    document.getElementById("fpSearchPanel").style.display="none";
+  };
+
+  window.fpSearchType=function(type,btn){
+    searchType=type;
+    document.querySelectorAll(".fp-search-tabs button")
+      .forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    fpRunSearch();
+  };
+
+  function safeText(value){
+    return String(value??"").replace(/[&<>"']/g,c=>({
+      "&":"&amp;","<":"&lt;",">":"&gt;",
+      '"':"&quot;","'":"&#39;"
+    }[c]));
+  }
+
+  window.fpRunSearch=function(){
+    const q=document.getElementById("fpSearchInput").value.trim().toLowerCase();
+    const box=document.getElementById("fpSearchResults");
+
+    if(!q){
+      box.innerHTML='<div class="fp-no-result">Search for people or posts</div>';
+      return;
+    }
+
+    let results=[];
+
+    if(searchType==="all"||searchType==="people"){
+      const people=[
+        {name:"Maaz Khan",detail:"Profile",avatar:"https://i.pravatar.cc/100?img=12"},
+        {name:"Bilal Ahmed",detail:"Friend suggestion",avatar:"https://i.pravatar.cc/100?img=13"},
+        {name:"Hassan Ali",detail:"Friend suggestion",avatar:"https://i.pravatar.cc/100?img=14"},
+        {name:"Shah Fahad",detail:"Friend suggestion",avatar:"https://i.pravatar.cc/100?img=15"}
+      ];
+
+      people.forEach(p=>{
+        if(p.name.toLowerCase().includes(q)){
+          results.push({
+            type:"person",
+            title:p.name,
+            detail:p.detail,
+            avatar:p.avatar
+          });
+        }
+      });
+    }
+
+    if(searchType==="all"||searchType==="posts"){
+      if(Array.isArray(window.posts)){
+        window.posts.forEach(p=>{
+          const content=String(p.content||p.text||"");
+          const author=String(p.author||p.name||"");
+          if((content+" "+author).toLowerCase().includes(q)){
+            results.push({
+              type:"post",
+              title:author||"Facepage User",
+              detail:content,
+              avatar:p.avatar||"https://i.pravatar.cc/100?img=12"
+            });
+          }
+        });
+      }
+    }
+
+    if(!results.length){
+      box.innerHTML='<div class="fp-no-result">No results found</div>';
+      return;
+    }
+
+    box.innerHTML=results.map(r=>`
+      <div class="fp-search-result">
+        <img src="${safeText(r.avatar)}">
+        <div>
+          <b>${safeText(r.title)}</b>
+          <small>${safeText(r.detail)}</small>
+        </div>
+      </div>
+    `).join("");
+  };
+
+  document.getElementById("fpSearchInput")
+    .addEventListener("input",fpRunSearch);
+})();
+</script>
+
+<style>
+/* FACEPAGE PROFILE */
+#fpProfilePage {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:99980;
+  background:#f0f2f5;
+  overflow-y:auto;
+}
+.fp-profile-top {
+  background:white;
+  padding-bottom:15px;
+}
+.fp-cover {
+  height:190px;
+  background:linear-gradient(120deg,#1877f2,#8ab4f8);
+  position:relative;
+}
+.fp-cover img {
+  width:100%;height:100%;object-fit:cover;
+}
+.fp-profile-avatar {
+  width:120px;height:120px;
+  border-radius:50%;
+  border:5px solid white;
+  object-fit:cover;
+  margin-top:-60px;
+  position:relative;
+  background:#ddd;
+}
+.fp-profile-info {
+  text-align:center;padding:0 15px;
+}
+.fp-profile-info h2 {margin:8px 0}
+.fp-profile-info p {color:#65676b;margin:7px}
+.fp-profile-actions {
+  display:flex;gap:9px;
+  justify-content:center;margin-top:14px;
+}
+.fp-profile-actions button {
+  border:0;border-radius:8px;
+  padding:11px 17px;font-weight:bold;
+}
+.fp-profile-edit {background:#e4e6eb}
+.fp-profile-posts {
+  background:white;margin-top:12px;padding:15px;
+}
+.fp-profile-posts h3 {margin-top:0}
+.fp-profile-close {
+  position:absolute;top:12px;left:12px;
+  z-index:3;background:#fff;border:0;
+  border-radius:50%;padding:9px 13px;
+}
+.fp-profile-edit-form {
+  background:white;padding:18px;
+  margin:12px;border-radius:10px;
+}
+.fp-profile-edit-form input,
+.fp-profile-edit-form textarea {
+  width:100%;box-sizing:border-box;
+  padding:12px;margin:6px 0 12px;
+  border:1px solid #ddd;border-radius:8px;
+}
+.fp-profile-edit-form button {
+  padding:11px 18px;border:0;
+  border-radius:8px;background:#1877f2;color:white;
+}
+</style>
+
+<div id="fpProfilePage">
+  <button class="fp-profile-close" onclick="fpCloseProfile()">←</button>
+
+  <div class="fp-profile-top">
+    <div class="fp-cover">
+      <img id="fpCoverImage" style="display:none">
+    </div>
+
+    <div class="fp-profile-info">
+      <img id="fpProfileImage" class="fp-profile-avatar"
+           src="https://i.pravatar.cc/200?img=12">
+      <h2 id="fpProfileName">Maaz Khan</h2>
+      <p id="fpProfileBio">Welcome to my Facepage profile.</p>
+      <p id="fpProfileDetails">No profile details added</p>
+
+      <div class="fp-profile-actions">
+        <button class="fp-profile-edit" onclick="fpEditProfile()">Edit Profile</button>
+        <button style="background:#1877f2;color:white"
+                onclick="fpShowProfilePosts()">My Posts</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="fpProfileEditArea"></div>
+
+  <div class="fp-profile-posts" id="fpProfilePostArea">
+    <h3>Posts</h3>
+    <div id="fpProfilePosts"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const defaultProfile={
+    name:"Maaz Khan",
+    bio:"Welcome to my Facepage profile.",
+    details:"",
+    photo:"https://i.pravatar.cc/200?img=12",
+    cover:""
+  };
+
+  let profile=JSON.parse(localStorage.getItem("fp_profile")||"null")||defaultProfile;
+
+  function saveProfile(){
+    localStorage.setItem("fp_profile",JSON.stringify(profile));
+  }
+
+  function showProfileData(){
+    document.getElementById("fpProfileName").textContent=profile.name;
+    document.getElementById("fpProfileBio").textContent=profile.bio;
+    document.getElementById("fpProfileDetails").textContent=profile.details||"No profile details added";
+    document.getElementById("fpProfileImage").src=profile.photo;
+
+    const cover=document.getElementById("fpCoverImage");
+    cover.style.display=profile.cover?"block":"none";
+    cover.src=profile.cover;
+  }
+
+  window.fpOpenProfile=function(){
+    document.getElementById("fpProfilePage").style.display="block";
+    showProfileData();
+    fpShowProfilePosts();
+  };
+
+  window.fpCloseProfile=function(){
+    document.getElementById("fpProfilePage").style.display="none";
+  };
+
+  window.fpEditProfile=function(){
+    document.getElementById("fpProfileEditArea").innerHTML=`
+      <div class="fp-profile-edit-form">
+        <h3>Edit Profile</h3>
+
+        <label>Name</label>
+        <input id="fpEditName" maxlength="50" value="${escapeValue(profile.name)}">
+
+        <label>Bio</label>
+        <textarea id="fpEditBio" maxlength="160">${escapeValue(profile.bio)}</textarea>
+
+        <label>About / Details</label>
+        <input id="fpEditDetails" maxlength="120" value="${escapeValue(profile.details)}">
+
+        <label>Profile Photo URL</label>
+        <input id="fpEditPhoto" value="${escapeValue(profile.photo)}">
+
+        <label>Cover Photo URL</label>
+        <input id="fpEditCover" value="${escapeValue(profile.cover)}">
+
+        <button onclick="fpSaveProfile()">Save Changes</button>
+      </div>`;
+  };
+
+  function escapeValue(v){
+    return String(v||"").replace(/&/g,"&amp;")
+      .replace(/"/g,"&quot;").replace(/</g,"&lt;")
+      .replace(/>/g,"&gt;");
+  }
+
+  window.fpSaveProfile=function(){
+    const name=document.getElementById("fpEditName").value.trim();
+    if(!name){alert("Name is required.");return;}
+
+    profile={
+      name:name,
+      bio:document.getElementById("fpEditBio").value.trim(),
+      details:document.getElementById("fpEditDetails").value.trim(),
+      photo:document.getElementById("fpEditPhoto").value.trim()||defaultProfile.photo,
+      cover:document.getElementById("fpEditCover").value.trim()
+    };
+
+    saveProfile();
+    showProfileData();
+    document.getElementById("fpProfileEditArea").innerHTML="";
+    alert("Profile updated!");
+  };
+
+  window.fpShowProfilePosts=function(){
+    const box=document.getElementById("fpProfilePosts");
+    const posts=Array.isArray(window.posts)?window.posts:[];
+    const mine=posts.filter(p=>
+      String(p.author||p.name||"").toLowerCase().includes("maaz")
+    );
+
+    box.innerHTML=mine.length
+      ?mine.map(p=>`<div style="padding:12px;border-bottom:1px solid #ddd">
+          <b>${escapeValue(p.author||"Maaz Khan")}</b>
+          <p>${escapeValue(p.content||p.text||"")}</p>
+        </div>`).join("")
+      :"<p>No posts found yet.</p>";
+  };
+
+  showProfileData();
+})();
+</script>
+
+<style>
+/* FACEPAGE SEARCH */
+#fpSearchPanel {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#f0f2f5;
+  z-index:99995;
+  flex-direction:column;
+}
+.fp-search-header {
+  background:white;
+  display:flex;
+  gap:10px;
+  padding:12px;
+  align-items:center;
+}
+.fp-search-header input {
+  flex:1;
+  min-width:0;
+  border:0;
+  outline:0;
+  background:#f0f2f5;
+  padding:13px 16px;
+  border-radius:25px;
+  font-size:16px;
+}
+.fp-search-header button {
+  border:0;
+  background:none;
+  font-size:22px;
+}
+.fp-search-tabs {
+  display:flex;
+  gap:8px;
+  padding:12px;
+  background:white;
+  overflow-x:auto;
+}
+.fp-search-tabs button {
+  border:0;
+  background:#e4e6eb;
+  padding:9px 17px;
+  border-radius:20px;
+}
+.fp-search-tabs button.active {
+  background:#e7f3ff;
+  color:#1877f2;
+}
+#fpSearchResults {
+  overflow-y:auto;
+  padding:12px;
+}
+.fp-search-result {
+  background:white;
+  padding:13px;
+  margin-bottom:9px;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  cursor:pointer;
+}
+.fp-search-result img {
+  width:48px;height:48px;
+  border-radius:50%;object-fit:cover;
+}
+.fp-search-result small {
+  display:block;color:#65676b;margin-top:4px;
+}
+.fp-no-result {
+  text-align:center;color:#65676b;padding:35px;
+}
+</style>
+
+<div id="fpSearchPanel">
+  <div class="fp-search-header">
+    <button onclick="fpCloseSearch()">←</button>
+    <input id="fpSearchInput" placeholder="Search Facepage..." autocomplete="off">
+  </div>
+  <div class="fp-search-tabs">
+    <button class="active" onclick="fpSearchType('all',this)">All</button>
+    <button onclick="fpSearchType('people',this)">People</button>
+    <button onclick="fpSearchType('posts',this)">Posts</button>
+  </div>
+  <div id="fpSearchResults">
+    <div class="fp-no-result">Search for people or posts</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  let searchType="all";
+
+  window.fpOpenSearch=function(){
+    document.getElementById("fpSearchPanel").style.display="flex";
+    document.getElementById("fpSearchInput").focus();
+  };
+
+  window.fpCloseSearch=function(){
+    document.getElementById("fpSearchPanel").style.display="none";
+  };
+
+  window.fpSearchType=function(type,btn){
+    searchType=type;
+    document.querySelectorAll(".fp-search-tabs button")
+      .forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    fpRunSearch();
+  };
+
+  function safeText(value){
+    return String(value??"").replace(/[&<>"']/g,c=>({
+      "&":"&amp;","<":"&lt;",">":"&gt;",
+      '"':"&quot;","'":"&#39;"
+    }[c]));
+  }
+
+  window.fpRunSearch=function(){
+    const q=document.getElementById("fpSearchInput").value.trim().toLowerCase();
+    const box=document.getElementById("fpSearchResults");
+
+    if(!q){
+      box.innerHTML='<div class="fp-no-result">Search for people or posts</div>';
+      return;
+    }
+
+    let results=[];
+
+    if(searchType==="all"||searchType==="people"){
+      const people=[
+        {name:"Maaz Khan",detail:"Profile",avatar:"https://i.pravatar.cc/100?img=12"},
+        {name:"Bilal Ahmed",detail:"Friend suggestion",avatar:"https://i.pravatar.cc/100?img=13"},
+        {name:"Hassan Ali",detail:"Friend suggestion",avatar:"https://i.pravatar.cc/100?img=14"},
+        {name:"Shah Fahad",detail:"Friend suggestion",avatar:"https://i.pravatar.cc/100?img=15"}
+      ];
+
+      people.forEach(p=>{
+        if(p.name.toLowerCase().includes(q)){
+          results.push({
+            type:"person",
+            title:p.name,
+            detail:p.detail,
+            avatar:p.avatar
+          });
+        }
+      });
+    }
+
+    if(searchType==="all"||searchType==="posts"){
+      if(Array.isArray(window.posts)){
+        window.posts.forEach(p=>{
+          const content=String(p.content||p.text||"");
+          const author=String(p.author||p.name||"");
+          if((content+" "+author).toLowerCase().includes(q)){
+            results.push({
+              type:"post",
+              title:author||"Facepage User",
+              detail:content,
+              avatar:p.avatar||"https://i.pravatar.cc/100?img=12"
+            });
+          }
+        });
+      }
+    }
+
+    if(!results.length){
+      box.innerHTML='<div class="fp-no-result">No results found</div>';
+      return;
+    }
+
+    box.innerHTML=results.map(r=>`
+      <div class="fp-search-result">
+        <img src="${safeText(r.avatar)}">
+        <div>
+          <b>${safeText(r.title)}</b>
+          <small>${safeText(r.detail)}</small>
+        </div>
+      </div>
+    `).join("");
+  };
+
+  document.getElementById("fpSearchInput")
+    .addEventListener("input",fpRunSearch);
+})();
+</script>
+
+<style>
+/* FACEPAGE TEXT POST UPGRADE */
+.fp-text-system {
+  background:white;
+  padding:15px;
+  margin:12px 0;
+  border-radius:12px;
+}
+.fp-text-system button,
+.fp-text-system select {
+  border:0;
+  background:#e4e6eb;
+  padding:9px 11px;
+  border-radius:7px;
+  margin:3px;
+}
+.fp-text-system button.active {
+  background:#1877f2;
+  color:white;
+}
+.fp-text-editor {
+  width:100%;
+  min-height:120px;
+  box-sizing:border-box;
+  border:1px solid #ddd;
+  border-radius:10px;
+  padding:14px;
+  font-size:17px;
+  outline:none;
+  overflow-wrap:anywhere;
+  margin:10px 0;
+}
+.fp-text-editor:empty:before {
+  content:attr(data-placeholder);
+  color:#999;
+}
+.fp-text-toolbar {
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px;
+}
+.fp-text-count {
+  text-align:right;
+  color:#65676b;
+  font-size:12px;
+}
+.fp-text-post {
+  background:white;
+  padding:16px;
+  border-radius:12px;
+  margin:12px 0;
+  box-shadow:0 1px 3px #0001;
+}
+.fp-text-post-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.fp-text-post-content {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  margin:15px 0;
+  font-size:17px;
+  line-height:1.6;
+}
+.fp-text-post-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  border-top:1px solid #eee;
+  padding-top:10px;
+}
+.fp-text-post-actions button {
+  flex:1;
+  background:#f0f2f5;
+  border:0;
+  padding:10px 5px;
+  border-radius:7px;
+}
+.fp-feed-tabs {
+  display:flex;
+  overflow-x:auto;
+  gap:7px;
+  padding:10px 0;
+}
+.fp-feed-tabs button {
+  white-space:nowrap;
+  border:0;
+  padding:10px 14px;
+  border-radius:20px;
+  background:#e4e6eb;
+}
+.fp-feed-tabs button.active {
+  background:#1877f2;
+  color:white;
+}
+.fp-interest-options {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+}
+.fp-interest-options label {
+  background:#f0f2f5;
+  padding:8px 10px;
+  border-radius:20px;
+  font-size:13px;
+}
+.fp-interest-options input {
+  accent-color:#1877f2;
+}
+.fp-text-comments {
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px solid #eee;
+}
+.fp-text-comments input {
+  width:100%;
+  box-sizing:border-box;
+  padding:11px;
+  border:1px solid #ddd;
+  border-radius:20px;
+  margin-top:8px;
+}
+.fp-text-comments button {
+  border:0;
+  background:#1877f2;
+  color:white;
+  padding:8px 14px;
+  border-radius:7px;
+  margin-top:6px;
+}
+</style>
+
+<div class="fp-text-system" id="fpTextComposer">
+  <h3>Create Text Post</h3>
+
+  <div class="fp-text-toolbar">
+    <button onclick="fpFormat('bold')"><b>B</b></button>
+    <button onclick="fpFormat('italic')"><i>I</i></button>
+    <button onclick="fpFormat('underline')"><u>U</u></button>
+    <button onclick="fpFormat('justifyLeft')">Left</button>
+    <button onclick="fpFormat('justifyCenter')">Center</button>
+    <button onclick="fpFormat('justifyRight')">Right</button>
+  </div>
+
+  <div class="fp-text-toolbar">
+    <select id="fpFontSize" onchange="fpSetFontSize(this.value)">
+      <option value="3">Normal</option>
+      <option value="4">Large</option>
+      <option value="5">Extra Large</option>
+      <option value="6">Huge</option>
+    </select>
+
+    <select id="fpTextBg" onchange="fpSetBackground(this.value)">
+      <option value="">White background</option>
+      <option value="#e7f3ff">Blue</option>
+      <option value="#fce8e6">Pink</option>
+      <option value="#e6f4ea">Green</option>
+      <option value="#fff4cc">Yellow</option>
+      <option value="#222222">Dark</option>
+    </select>
+
+    <select id="fpPrivacy">
+      <option value="Public">Public</option>
+      <option value="Friends">Friends</option>
+      <option value="Only Me">Only Me</option>
+    </select>
+
+    <select id="fpCategory">
+      <option>Technology</option>
+      <option>Business</option>
+      <option>Education</option>
+      <option>Sports</option>
+      <option>Entertainment</option>
+      <option>Poetry</option>
+      <option>News</option>
+      <option>General</option>
+    </select>
+  </div>
+
+  <div id="fpTextInput"
+       class="fp-text-editor"
+       contenteditable="true"
+       data-placeholder="What's on your mind?"
+       maxlength="5000"></div>
+
+  <div class="fp-text-count">
+    <span id="fpTextCount">0</span>/5000
+  </div>
+
+  <button onclick="fpSaveDraft()">Save Draft</button>
+  <button onclick="fpPublishText()"
+          style="background:#1877f2;color:white">
+    Publish Post
+  </button>
+  <button onclick="fpClearComposer()">Clear</button>
+</div>
+
+<div class="fp-text-system">
+  <h3>My Feed Preferences</h3>
+  <p>Select your interests:</p>
+
+  <div class="fp-interest-options" id="fpInterestOptions">
+    <label><input type="checkbox" value="Technology"> Technology</label>
+    <label><input type="checkbox" value="Business"> Business</label>
+    <label><input type="checkbox" value="Education"> Education</label>
+    <label><input type="checkbox" value="Sports"> Sports</label>
+    <label><input type="checkbox" value="Entertainment"> Entertainment</label>
+    <label><input type="checkbox" value="Poetry"> Poetry</label>
+    <label><input type="checkbox" value="News"> News</label>
+    <label><input type="checkbox" value="General"> General</label>
+  </div>
+
+  <button onclick="fpSaveInterests()"
+          style="background:#1877f2;color:white;margin-top:12px">
+    Save Interests
+  </button>
+</div>
+
+<div class="fp-text-system">
+  <h3>Facepage Feed</h3>
+  <div class="fp-feed-tabs">
+    <button class="active" onclick="fpChangeFeed('forYou',this)">For You</button>
+    <button onclick="fpChangeFeed('following',this)">Following</button>
+    <button onclick="fpChangeFeed('latest',this)">Latest</button>
+    <button onclick="fpChangeFeed('mine',this)">My Posts</button>
+  </div>
+  <div id="fpTextFeed"></div>
+</div>
+
+<script>
+(function(){
+  const KEY="fp_advanced_text_posts";
+  const USER_KEY="fp_local_user";
+  const DRAFT_KEY="fp_text_draft";
+  const INTEREST_KEY="fp_interests";
+
+  let posts=JSON.parse(localStorage.getItem(KEY)||"[]");
+  let currentFeed="forYou";
+  let editingId=null;
+  let currentUser=localStorage.getItem(USER_KEY)||"Maaz Khan";
+
+  function save(){
+    localStorage.setItem(KEY,JSON.stringify(posts));
+  }
+
+  function id(){
+    return "fp_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
+  }
+
+  function safe(v){
+    return String(v??"").replace(/[&<>"']/g,c=>({
+      "&":"&amp;","<":"&lt;",">":"&gt;",
+      '"':"&quot;","'":"&#39;"
+    }[c]));
+  }
+
+  function getInterests(){
+    return JSON.parse(localStorage.getItem(INTEREST_KEY)||'["General"]');
+  }
+
+  function getText(){
+    return document.getElementById("fpTextInput").innerHTML.trim();
+  }
+
+  function plainText(){
+    return document.getElementById("fpTextInput").innerText.trim();
+  }
+
+  function countText(){
+    const count=plainText().length;
+    document.getElementById("fpTextCount").textContent=count;
+    if(count>5000){
+      document.getElementById("fpTextInput").innerText=
+        document.getElementById("fpTextInput").innerText.slice(0,5000);
+    }
+  }
+
+  const editor=document.getElementById("fpTextInput");
+
+  editor.addEventListener("input",countText);
+  editor.addEventListener("input",()=>{
+    localStorage.setItem(DRAFT_KEY,editor.innerHTML);
+  });
+
+  window.fpFormat=function(command){
+    editor.focus();
+    document.execCommand(command,false,null);
+    countText();
+  };
+
+  window.fpSetFontSize=function(size){
+    editor.focus();
+    document.execCommand("fontSize",false,size);
+  };
+
+  window.fpSetBackground=function(color){
+    editor.style.background=color||"white";
+    editor.style.color=color==="#222222"?"white":"#111";
+  };
+
+  window.fpClearComposer=function(){
+    editor.innerHTML="";
+    editor.style.background="white";
+    editor.style.color="#111";
+    editingId=null;
+    document.getElementById("fpTextCount").textContent="0";
+    localStorage.removeItem(DRAFT_KEY);
+  };
+
+  window.fpSaveDraft=function(){
+    localStorage.setItem(DRAFT_KEY,editor.innerHTML);
+    alert("Draft saved!");
+  };
+
+  window.fpPublishText=function(){
+    const content=plainText();
+    if(!content){
+      alert("Please write something first.");
+      return;
+    }
+    if(content.length>5000){
+      alert("Maximum 5000 characters allowed.");
+      return;
+    }
+
+    const data={
+      id:editingId||id(),
+      author:currentUser,
+      content:getText(),
+      plain:content,
+      category:document.getElementById("fpCategory").value,
+      privacy:document.getElementById("fpPrivacy").value,
+      background:editor.style.background||"white",
+      createdAt:Date.now(),
+      reactions:[],
+      comments:[]
+    };
+
+    if(editingId){
+      const index=posts.findIndex(p=>p.id===editingId);
+      if(index>=0){
+        data.createdAt=posts[index].createdAt;
+        data.reactions=posts[index].reactions||[];
+        data.comments=posts[index].comments||[];
+        posts[index]=data;
+      }
+    }else{
+      posts.unshift(data);
+    }
+
+    save();
+    fpClearComposer();
+    localStorage.removeItem(DRAFT_KEY);
+    fpRenderFeed();
+    alert("Post published!");
+  };
+
+  window.fpSaveInterests=function(){
+    const selected=[...document.querySelectorAll(
+      "#fpInterestOptions input:checked"
+    )].map(x=>x.value);
+
+    if(!selected.length){
+      alert("Select at least one interest.");
+      return;
+    }
+
+    localStorage.setItem(INTEREST_KEY,JSON.stringify(selected));
+    fpRenderFeed();
+    alert("Interests saved!");
+  };
+
+  function restoreInterests(){
+    const selected=getInterests();
+    document.querySelectorAll("#fpInterestOptions input").forEach(x=>{
+      x.checked=selected.includes(x.value);
+    });
+  }
+
+  window.fpChangeFeed=function(type,button){
+    currentFeed=type;
+    document.querySelectorAll(".fp-feed-tabs button")
+      .forEach(b=>b.classList.remove("active"));
+    button.classList.add("active");
+    fpRenderFeed();
+  };
+
+  window.fpEditTextPost=function(postId){
+    const p=posts.find(x=>x.id===postId);
+    if(!p||p.author!==currentUser)return;
+
+    editingId=postId;
+    editor.innerHTML=p.content;
+    editor.style.background=p.background||"white";
+    document.getElementById("fpCategory").value=p.category;
+    document.getElementById("fpPrivacy").value=p.privacy;
+    countText();
+
+    document.getElementById("fpTextComposer")
+      .scrollIntoView({behavior:"smooth"});
+  };
+
+  window.fpDeleteTextPost=function(postId){
+    const p=posts.find(x=>x.id===postId);
+    if(!p||p.author!==currentUser)return;
+    if(!confirm("Delete this post?"))return;
+
+    posts=posts.filter(x=>x.id!==postId);
+    save();
+    fpRenderFeed();
+  };
+
+  window.fpReactTextPost=function(postId){
+    const p=posts.find(x=>x.id===postId);
+    if(!p)return;
+    p.reactions=p.reactions||[];
+    const existing=p.reactions.indexOf(currentUser);
+
+    if(existing>=0)p.reactions.splice(existing,1);
+    else p.reactions.push(currentUser);
+
+    save();
+    fpRenderFeed();
+  };
+
+  window.fpCommentTextPost=function(postId){
+    const p=posts.find(x=>x.id===postId);
+    if(!p)return;
+
+    const input=document.getElementById("fpComment_"+postId);
+    const text=input.value.trim();
+    if(!text)return;
+
+    p.comments=p.comments||[];
+    p.comments.push({
+      author:currentUser,
+      text:text,
+      time:Date.now()
+    });
+
+    save();
+    fpRenderFeed();
+  };
+
+  window.fpShareTextPost=function(postId){
+    const p=posts.find(x=>x.id===postId);
+    if(!p)return;
+
+    const text=p.plain+"\n\n— Shared from Facepage";
+    if(navigator.share){
+      navigator.share({title:"Facepage Post",text:text}).catch(()=>{});
+    }else if(navigator.clipboard){
+      navigator.clipboard.writeText(text)
+        .then(()=>alert("Post text copied."));
+    }else{
+      prompt("Copy this post:",text);
+    }
+  };
+
+  function visiblePosts(){
+    let result=[...posts];
+
+    if(currentFeed==="mine"){
+      result=result.filter(p=>p.author===currentUser);
+    }else{
+      result=result.filter(p=>p.privacy==="Public"||p.author===currentUser);
+
+      if(currentFeed==="following"){
+        const following=JSON.parse(localStorage.getItem("fp_following")||"[]");
+        result=result.filter(p=>p.author===currentUser||following.includes(p.author));
+      }
+
+      if(currentFeed==="forYou"){
+        const interests=getInterests();
+        result=result.filter(p=>
+          p.author===currentUser||
+          interests.includes(p.category)
+        );
+      }
+    }
+
+    result.sort((a,b)=>b.createdAt-a.createdAt);
+    return result;
+  }
+
+  window.fpRenderFeed=function(){
+    const box=document.getElementById("fpTextFeed");
+    const result=visiblePosts();
+
+    if(!result.length){
+      box.innerHTML="<p style='text-align:center;color:#65676b;padding:25px'>No posts yet. Create a post or select more interests.</p>";
+      return;
+    }
+
+    box.innerHTML=result.map(p=>{
+      const mine=p.author===currentUser;
+      const reacted=(p.reactions||[]).includes(currentUser);
+
+      return `
+      <article class="fp-text-post">
+        <div class="fp-text-post-head">
+          <div>
+            <b>${safe(p.author)}</b><br>
+            <small style="color:#65676b">
+              ${safe(p.category)} · ${safe(p.privacy)}
+              · ${new Date(p.createdAt).toLocaleString()}
+            </small>
+          </div>
+          ${mine?`
+            <div>
+              <button onclick="fpEditTextPost('${p.id}')">Edit</button>
+              <button onclick="fpDeleteTextPost('${p.id}')">Delete</button>
+            </div>`:""}
+        </div>
+
+        <div class="fp-text-post-content"
+             style="background:${safe(p.background||"white")};
+             padding:10px;border-radius:8px">
+          ${p.content}
+        </div>
+
+        <small style="color:#65676b">
+          ${p.reactions?.length||0} reactions ·
+          ${p.comments?.length||0} comments
+        </small>
+
+        <div class="fp-text-post-actions">
+          <button onclick="fpReactTextPost('${p.id}')">
+            ${reacted?"♥ Liked":"♡ Like"}
+          </button>
+          <button onclick="document.getElementById('fpComment_${p.id}').focus()">
+            Comment
+          </button>
+          <button onclick="fpShareTextPost('${p.id}')">Share</button>
+        </div>
+
+        <div class="fp-text-comments">
+          ${(p.comments||[]).map(c=>`
+            <p><b>${safe(c.author)}:</b> ${safe(c.text)}</p>
+          `).join("")}
+          <input id="fpComment_${p.id}" maxlength="500"
+                 placeholder="Write a comment...">
+          <button onclick="fpCommentTextPost('${p.id}')">
+            Send
+          </button>
+        </div>
+      </article>`;
+    }).join("");
+  };
+
+  const draft=localStorage.getItem(DRAFT_KEY);
+  if(draft)editor.innerHTML=draft;
+
+  restoreInterests();
+  countText();
+  fpRenderFeed();
+})();
+</script>
+
+<style>
+/* FACEPAGE FACEBOOK-STYLE COMPOSER */
+#fpTextComposer {
+  display:none;
+}
+
+#fpPostModal,
+#fpInterestModal {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:100001;
+  background:rgba(0,0,0,.55);
+  align-items:center;
+  justify-content:center;
+  padding:12px;
+}
+
+.fp-modal-box {
+  width:100%;
+  max-width:520px;
+  max-height:90vh;
+  overflow-y:auto;
+  background:white;
+  border-radius:14px;
+  padding:16px;
+  box-sizing:border-box;
+}
+
+.fp-modal-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #ddd;
+  padding-bottom:12px;
+  margin-bottom:12px;
+}
+
+.fp-modal-header h3 {
+  margin:0;
+}
+
+.fp-modal-close {
+  border:0;
+  background:#e4e6eb;
+  border-radius:50%;
+  width:35px;
+  height:35px;
+  font-size:20px;
+}
+
+.fp-launcher {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:white;
+  border-radius:12px;
+  padding:13px;
+  margin:10px 0;
+  cursor:pointer;
+  border:1px solid #eee;
+}
+
+.fp-launcher-avatar {
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+.fp-launcher-input {
+  flex:1;
+  background:#f0f2f5;
+  color:#65676b;
+  border-radius:25px;
+  padding:12px 16px;
+  font-size:15px;
+}
+
+.fp-launcher-options {
+  display:flex;
+  justify-content:space-around;
+  padding:10px;
+  background:white;
+  border-radius:10px;
+  margin-bottom:10px;
+  color:#65676b;
+  font-size:13px;
+}
+
+.fp-launcher-options span {
+  cursor:pointer;
+}
+
+#fpInterestModal .fp-text-system {
+  margin:0;
+  padding:0;
+  box-shadow:none;
+}
+
+@media(max-width:480px) {
+  .fp-modal-box {
+    max-height:94vh;
+    padding:12px;
+  }
+}
+</style>
+
+<!-- POST WRITING MODAL -->
+<div id="fpPostModal">
+  <div class="fp-modal-box">
+    <div class="fp-modal-header">
+      <h3>Create Post</h3>
+      <button class="fp-modal-close"
+              onclick="fpClosePostModal()">×</button>
+    </div>
+    <div id="fpComposerHolder"></div>
+  </div>
+</div>
+
+<!-- FIRST TIME INTEREST SETUP -->
+<div id="fpInterestModal">
+  <div class="fp-modal-box">
+    <div class="fp-modal-header">
+      <h3>Choose Your Interests</h3>
+    </div>
+    <p>Choose topics you enjoy. Facepage will use these to personalize your feed.</p>
+    <div id="fpInterestHolder"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+
+  const composer=document.getElementById("fpTextComposer");
+  const interestOptions=document.getElementById("fpInterestOptions");
+
+  if(!composer || !interestOptions){
+    console.warn("Facepage composer or interests section not found.");
+    return;
+  }
+
+  /* MOVE COMPOSER INTO MODAL */
+  document.getElementById("fpComposerHolder").appendChild(composer);
+  composer.style.display="block";
+
+  /* MOVE INTEREST FORM INTO FIRST-TIME MODAL */
+  const interestPanel=interestOptions.closest(".fp-text-system");
+  document.getElementById("fpInterestHolder").appendChild(interestPanel);
+
+  /* HIDE OLD INTEREST FORM LOCATION */
+  interestPanel.style.display="block";
+
+  /* CREATE FACEBOOK-STYLE FEED LAUNCHER */
+  const feed=document.getElementById("fpTextFeed");
+  const feedPanel=feed ? feed.closest(".fp-text-system") : null;
+
+  if(feedPanel && !document.getElementById("fpPostLauncher")){
+
+    const launcher=document.createElement("div");
+    launcher.id="fpPostLauncher";
+    launcher.innerHTML=`
+      <div class="fp-launcher" onclick="fpOpenPostModal()">
+        <img class="fp-launcher-avatar"
+             src="https://i.pravatar.cc/100?img=12">
+        <div class="fp-launcher-input">What's on your mind?</div>
+      </div>
+      <div class="fp-launcher-options">
+        <span onclick="fpOpenPostModal()">▣ Text Post</span>
+        <span onclick="fpOpenPostModal()">☺ Feeling</span>
+      </div>
+    `;
+
+    const tabs=feedPanel.querySelector(".fp-feed-tabs");
+    feedPanel.insertBefore(launcher,tabs||feed);
+  }
+
+  /* OPEN AND CLOSE POST WINDOW */
+  window.fpOpenPostModal=function(){
+    document.getElementById("fpPostModal").style.display="flex";
+    setTimeout(()=>{
+      const input=document.getElementById("fpTextInput");
+      if(input)input.focus();
+    },100);
+  };
+
+  window.fpClosePostModal=function(){
+    document.getElementById("fpPostModal").style.display="none";
+  };
+
+  /* CLOSE WHEN CLICKING OUTSIDE */
+  document.getElementById("fpPostModal").addEventListener("click",function(e){
+    if(e.target===this)fpClosePostModal();
+  });
+
+  /* CONNECT OLD WHAT'S ON YOUR MIND INPUTS */
+  document.querySelectorAll(
+    'textarea[placeholder*="What"],input[placeholder*="What"]'
+  ).forEach(input=>{
+    if(input.id!=="fpMessageText"){
+      input.addEventListener("focus",function(){
+        fpOpenPostModal();
+        this.blur();
+      });
+    }
+  });
+
+  /* CLOSE AFTER PUBLISH */
+  const oldPublish=window.fpPublishText;
+
+  if(oldPublish){
+    window.fpPublishText=function(){
+      oldPublish();
+      if(!document.getElementById("fpTextInput").innerText.trim()){
+        fpClosePostModal();
+      }
+    };
+  }
+
+  /* FIRST-TIME INTEREST ONBOARDING */
+  const interestModal=document.getElementById("fpInterestModal");
+  const hasInterests=localStorage.getItem("fp_interests");
+  const completed=localStorage.getItem("fp_interest_setup_complete");
+
+  const saveInterests=window.fpSaveInterests;
+
+  window.fpSaveInterests=function(){
+    if(saveInterests)saveInterests();
+
+    const chosen=[...document.querySelectorAll(
+      "#fpInterestOptions input:checked"
+    )];
+
+    if(chosen.length){
+      localStorage.setItem("fp_interest_setup_complete","yes");
+      interestModal.style.display="none";
+    }
+  };
+
+  if(!completed && !hasInterests){
+    interestModal.style.display="flex";
+  }
+
+  /* PREVENT CLOSING FIRST-TIME SETUP WITHOUT SELECTION */
+  interestModal.addEventListener("click",function(e){
+    if(e.target===this){
+      alert("Please select your interests and save.");
+    }
+  });
+
+  /* ESCAPE KEY */
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"){
+      fpClosePostModal();
+    }
+  });
+
+})();
+</script>
+
+<style>
+/* Facepage Post Menu */
+.fp-post-menu-wrap {
+  position: relative;
+  display: inline-block;
+}
+.fp-three-dots {
+  border: 0;
+  background: transparent;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 5px 12px;
+  color: inherit;
+}
+.fp-post-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 35px;
+  min-width: 145px;
+  background: white;
+  color: #222;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px #0002;
+  z-index: 9999;
+  overflow: hidden;
+}
+.fp-post-menu.show { display: block; }
+.fp-post-menu button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  background: white;
+  text-align: left;
+  font-size: 14px;
+  cursor: pointer;
+}
+.fp-post-menu button:hover { background: #f0f2f5; }
+
+#fpEditModal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #0008;
+  z-index: 100000;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+#fpEditModal.show { display: flex; }
+.fp-edit-box {
+  background: white;
+  color: #222;
+  width: 100%;
+  max-width: 450px;
+  padding: 18px;
+  border-radius: 14px;
+}
+.fp-edit-box textarea {
+  width: 100%;
+  min-height: 150px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-sizing: border-box;
+  font: inherit;
+}
+.fp-edit-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+.fp-edit-actions button {
+  flex: 1;
+  padding: 11px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+#fpSaveEdit { background: #1877f2; color: white; }
+#fpCancelEdit { background: #eee; color: #222; }
+
+#fpRefreshIndicator {
+  display: none;
+  text-align: center;
+  padding: 12px;
+  color: #1877f2;
+  font-size: 14px;
+}
+#fpRefreshIndicator.show { display: block; }
+</style>
+
+<!-- Edit Post Window -->
+<div id="fpEditModal">
+  <div class="fp-edit-box">
+    <h3>Edit Post</h3>
+    <textarea id="fpEditText" placeholder="Edit your post..."></textarea>
+    <div class="fp-edit-actions">
+      <button id="fpCancelEdit">Cancel</button>
+      <button id="fpSaveEdit">Save</button>
+    </div>
+  </div>
+</div>
+
+<div id="fpRefreshIndicator">Refreshing Facepage...</div>
+
+<script>
+(function () {
+  const STORAGE_KEY = "fp_advanced_text_posts";
+  let editingPostId = null;
+
+  function getPosts() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function savePosts(posts) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+  }
+
+  function escapeHTML(value) {
+    return String(value || "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[char]);
+  }
+
+  function getCurrentUser() {
+    return localStorage.getItem("fp_local_user") || "Maaz Khan";
+  }
+
+  function getPostOwner(post) {
+    return String(post.author || "").trim().toLowerCase();
+  }
+
+  function isMyPost(post) {
+    return getPostOwner(post) === getCurrentUser().trim().toLowerCase();
+  }
+
+  function renderPostMenu(post) {
+    if (!isMyPost(post)) return "";
+    return `
+      <div class="fp-post-menu-wrap">
+        <button class="fp-three-dots" type="button"
+          data-fp-menu="${escapeHTML(post.id)}">⋯</button>
+        <div class="fp-post-menu" data-fp-menu-box="${escapeHTML(post.id)}">
+          <button type="button" data-fp-edit="${escapeHTML(post.id)}">✏️ Edit Post</button>
+          <button type="button" data-fp-delete="${escapeHTML(post.id)}">🗑 Delete Post</button>
+        </div>
+      </div>`;
+  }
+
+  // Add menu to posts rendered by the existing Facepage system.
+  function addMenus() {
+    document.querySelectorAll("#feed .fp-advanced-post, #feed .fp-post").forEach(card => {
+      if (card.querySelector(".fp-post-menu-wrap")) return;
+
+      const posts = getPosts();
+      const post = posts.find(p =>
+        card.dataset.postId === String(p.id) ||
+        card.id === "post-" + p.id
+      );
+      if (!post || !isMyPost(post)) return;
+
+      const header = card.querySelector(".post-header, .fp-post-header, .post-top, .fp-post-top");
+      if (header) header.insertAdjacentHTML("beforeend", renderPostMenu(post));
+    });
+  }
+
+  function openEdit(id) {
+    const post = getPosts().find(p => String(p.id) === String(id));
+    if (!post || !isMyPost(post)) {
+      alert("You can only edit your own posts.");
+      return;
+    }
+
+    editingPostId = id;
+    document.getElementById("fpEditText").value =
+      post.plain || post.content?.replace(/<[^>]*>/g, "") || "";
+
+    document.getElementById("fpEditModal").classList.add("show");
+  }
+
+  document.addEventListener("click", function (event) {
+    const menuButton = event.target.closest("[data-fp-menu]");
+    const editButton = event.target.closest("[data-fp-edit]");
+    const deleteButton = event.target.closest("[data-fp-delete]");
+
+    if (menuButton) {
+      const id = menuButton.dataset.fpMenu;
+      const menu = document.querySelector(`[data-fp-menu-box="${CSS.escape(id)}"]`);
+      document.querySelectorAll(".fp-post-menu.show").forEach(m => {
+        if (m !== menu) m.classList.remove("show");
+      });
+      if (menu) menu.classList.toggle("show");
+      return;
+    }
+
+    if (editButton) {
+      openEdit(editButton.dataset.fpEdit);
+      document.querySelectorAll(".fp-post-menu.show").forEach(m => m.classList.remove("show"));
+      return;
+    }
+
+    if (deleteButton) {
+      const id = deleteButton.dataset.fpDelete;
+      const posts = getPosts();
+      const post = posts.find(p => String(p.id) === String(id));
+
+      if (!post || !isMyPost(post)) {
+        alert("You can only delete your own posts.");
+        return;
+      }
+
+      if (confirm("Are you sure you want to delete this post?")) {
+        savePosts(posts.filter(p => String(p.id) !== String(id)));
+        location.reload();
+      }
+      return;
+    }
+
+    if (!event.target.closest(".fp-post-menu-wrap")) {
+      document.querySelectorAll(".fp-post-menu.show").forEach(m => m.classList.remove("show"));
+    }
+  });
+
+  document.getElementById("fpCancelEdit").addEventListener("click", () => {
+    document.getElementById("fpEditModal").classList.remove("show");
+    editingPostId = null;
+  });
+
+  document.getElementById("fpSaveEdit").addEventListener("click", () => {
+    const newText = document.getElementById("fpEditText").value.trim();
+    if (!newText) {
+      alert("Post cannot be empty.");
+      return;
+    }
+
+    const posts = getPosts();
+    const post = posts.find(p => String(p.id) === String(editingPostId));
+
+    if (!post || !isMyPost(post)) {
+      alert("Post not found or permission denied.");
+      return;
+    }
+
+    post.plain = newText;
+    post.content = escapeHTML(newText).replace(/\n/g, "<br>");
+    post.editedAt = new Date().toISOString();
+
+    savePosts(posts);
+    document.getElementById("fpEditModal").classList.remove("show");
+    editingPostId = null;
+    location.reload();
+  });
+
+  // Pull-to-refresh for mobile.
+  let startY = 0;
+  let pulling = false;
+  let refreshing = false;
+
+  window.addEventListener("touchstart", event => {
+    if (window.scrollY <= 0 && event.touches.length === 1) {
+      startY = event.touches[0].clientY;
+      pulling = true;
+    }
+  }, { passive: true });
+
+  window.addEventListener("touchend", async event => {
+    if (!pulling || refreshing) return;
+    pulling = false;
+
+    const distance = event.changedTouches[0].clientY - startY;
+    if (distance < 100 || window.scrollY > 0) return;
+
+    refreshing = true;
+    const indicator = document.getElementById("fpRefreshIndicator");
+    indicator.classList.add("show");
+
+    try {
+      // Reload locally saved posts and rerun the current page scripts.
+      await new Promise(resolve => setTimeout(resolve, 700));
+      location.reload();
+    } finally {
+      refreshing = false;
+    }
+  }, { passive: true });
+
+  // Observe feed changes so menus can be attached to newly rendered posts.
+  const feed = document.getElementById("feed");
+  if (feed) {
+    new MutationObserver(addMenus).observe(feed, {
+      childList: true,
+      subtree: true
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", addMenus);
+  addMenus();
+  setTimeout(addMenus, 500);
+  setTimeout(addMenus, 1500);
+})();
+</script>
